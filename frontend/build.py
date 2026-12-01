@@ -126,8 +126,8 @@ def newest_mtime(*paths: Path) -> float:
 
 
 def sync_sandbox() -> None:
-    """Mirror data/ and notebooks/ into the sandbox (copy only files that changed)."""
-    for top in ("data", "notebooks"):
+    """Mirror data/, notebooks/ and frontend/analyses/ into the sandbox (copy only files that changed)."""
+    for top in ("data", "notebooks", "frontend/analyses"):
         src_root, dst_root = REPO / top, SANDBOX / top
         for src in src_root.rglob("*"):
             if not src.is_file() or ".ipynb_checkpoints" in src.parts:
@@ -147,16 +147,8 @@ def data_team_code(team: str, season: str) -> str:
     return "CHA" if "CHA" in codes and "CHO" not in codes else "CHO"
 
 
-def inject_params(nb, params: dict, a: dict) -> None:
-    """Insert a parameter cell right after the notebook's own SEASON assignment.
-
-    Scripts that take the season on the command line instead ("season_arg" in config.py)
-    get sys.argv set in a first cell, as if run with e.g. `--season 18-19`."""
-    if a.get("season_arg"):
-        src = (f"# injected by frontend/build.py\nimport sys\n"
-               f"sys.argv = [{Path(a['notebook']).name!r}, {a['season_arg']!r}, {params['SEASON']!r}]\n")
-        nb.cells.insert(0, nbformat.v4.new_code_cell(src))
-        return
+def inject_params(nb, params: dict) -> None:
+    """Insert a parameter cell right after the notebook's own SEASON assignment."""
     idx = next(i for i, c in enumerate(nb.cells)
                if c.cell_type == "code" and SEASON_ASSIGN.search(c.source))
     lines = ["# injected by frontend/build.py (not part of the notebook on disk)"]
@@ -193,8 +185,9 @@ def run_analysis(a: dict, season: str = DEFAULT_SEASON, team: str | None = None,
     src_nb = REPO / a["notebook"]
     out_dir = BUILD / key / a["id"]
     manifest_path = out_dir / "manifest.json"
-    # a script may import helpers from its own folder, so any change there invalidates the cache
-    deps_mtime = newest_mtime(src_nb.parent if src_nb.suffix == ".py" else src_nb, REPO / "data")
+    # a script may import helpers from its folder or from notebooks/, so changes there invalidate the cache
+    deps = (src_nb.parent, REPO / "notebooks") if src_nb.suffix == ".py" else (src_nb,)
+    deps_mtime = newest_mtime(*deps, REPO / "data")
 
     if manifest_path.exists() and not force:
         cached = json.loads(manifest_path.read_text())
@@ -204,7 +197,7 @@ def run_analysis(a: dict, season: str = DEFAULT_SEASON, team: str | None = None,
     nb = load_source(src_nb)
     sync_sandbox()
     if params:
-        inject_params(nb, params, a)
+        inject_params(nb, params)
 
     run_dir = SANDBOX / Path(a["notebook"]).parent
     print(f"  running {a['notebook']} [{key}] ...", flush=True)

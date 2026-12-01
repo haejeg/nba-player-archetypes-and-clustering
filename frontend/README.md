@@ -40,7 +40,9 @@ When the page runs a notebook, it inserts a cell directly below the notebook's o
 To rename, reorder or add analyses, edit `CHAPTERS` in `config.py`.
 
 ### Python scripts as analyses
-An analysis can also be a `.py` script split into `# %% Title` cells, like `notebooks/anomly-detection/present_results.py`. Each `# %% Title` becomes a `##` section. That script has no `SEASON =` line; it takes `--season` on the command line. So its `config.py` entry sets `"scope": "season", "season_arg": "--season"`, and the page passes the picked season as that flag. With `"show_text": True`, printed output (the anomaly tables and explanations) is shown between the charts. `"hide_sections"` hides the output of setup and file-saving steps.
+An analysis can also be a `.py` script split into `# %% Title` cells. Each `# %% Title` becomes a `##` section, and scope is detected from `SEASON =` / `TEAM =` lines the same way as for notebooks. With `"show_text": True` in `config.py`, printed output (tables, explanations) is shown between the charts. `"hide_sections"` hides the output of steps such as setup.
+
+**Anomaly Detection** uses `frontend/analyses/anomalies.py`. It's a frontend-only wrapper around the team's `notebooks/anomly-detection/anomaly_pipeline.py`, which it doesn't change. The team's `present_results.py` uses the season only for its cluster plot. The wrapper shows the picked season's own anomalies (table, cluster plot, top-3 breakdown) first, then the all-seasons results. `frontend/analyses/` is mirrored into the sandbox along with `data/` and `notebooks/`.
 
 ## How it works
 
