@@ -6,6 +6,12 @@ Each analysis's scope is detected from its notebook (see build.py):
   team   - defines `SEASON = ...` and `TEAM = ...` -> Team + Season pickers
 Set "scope": "all" for a notebook that covers every season at once (no pickers, run once).
 
+"notebook" may also be a .py script split into "# %% Title" cells. Optional per-analysis keys:
+  id            - URL id (default: the file name)
+  season_arg    - the script takes the season as a CLI flag (e.g. "--season"); use with scope "season"
+  show_text     - also show printed output (tables, explanations) between the charts
+  hide_sections - section titles whose output is not shown (e.g. setup or file-saving steps)
+
 Notebooks that don't exist yet are hidden from the sidebar, so planned analyses
 (e.g. the Team Builds chapter) appear automatically once the file is created.
 Order matters within a run: kmeans.ipynb reads the pca_scores.csv written by the PCA notebook.
@@ -34,7 +40,12 @@ CHAPTERS = [
         {"title": "Archetype Mix", "notebook": "notebooks/team-builds/archetype_mix.ipynb"},
         {"title": "Team Gaps", "notebook": "notebooks/team-builds/team_gaps.ipynb"},
     ]),
-    ("4 · Extras", [
+    ("4 · Anomalies", [
+        {"title": "Anomaly Detection", "notebook": "notebooks/anomly-detection/present_results.py",
+         "id": "anomalies", "scope": "season", "season_arg": "--season",
+         "show_text": True, "hide_sections": ["Setup", "Save"]},
+    ]),
+    ("5 · Extras", [
         {"title": "Play-Type (API)", "notebook": "notebooks/archetypes/nba_api_kmeans.ipynb"},
     ]),
 ]

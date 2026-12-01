@@ -55,6 +55,8 @@
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
   figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; cursor: zoom-in; display: block; }
+  pre.out { grid-column: 1 / -1; margin: 0; background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px 14px; overflow-x: auto; font-size: .78rem; line-height: 1.45; }
   figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
   .empty, .status { color: var(--muted); }
   .status { padding: 48px 0; text-align: center; }
@@ -179,9 +181,10 @@ async function render() {
 
   $("#content").innerHTML = m.groups.length ? m.groups.map((g) => `
     ${g.heading && g.heading !== a.title ? `<h2>${esc(g.heading)}</h2>` : ""}
-    <div class="grid">${g.images.map((im) => `
-      <figure><img src="${im.src}" alt="${esc(im.caption || g.heading || a.title)}" loading="lazy">
-        ${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("")
+    <div class="grid">${g.items.map((it) => it.type === "text"
+      ? `<pre class="out">${esc(it.text)}</pre>`
+      : `<figure><img src="${it.src}" alt="${esc(it.caption || g.heading || a.title)}" loading="lazy">
+        ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("")
     : `<p class="empty">This notebook didn't produce any charts.</p>`;
 }
 

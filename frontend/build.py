@@ -1,5 +1,8 @@
 """Run the team's analysis notebooks headlessly and extract their charts for the frontend.
 
+Analyses are .ipynb notebooks or plain .py scripts split into "# %% Title" cells (each
+"# %% Title" becomes a "## Title" heading, like a notebook section).
+
 The original notebooks and data/ are never modified:
   * data/ and notebooks/ are mirrored into frontend/build/_sandbox and executed there,
     so any CSV a notebook writes (e.g. pca_scores.csv) lands in the sandbox.
@@ -37,13 +40,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import (BUILD, CHAPTERS, DEFAULT_SEASON, REPO, SANDBOX, TEAM_ALIASES,  # noqa: E402
                     TEAM_MINUTES_CSV, TEAM_NAMES)
 
-BUILD_VERSION = 3 # bump when the manifest format changes, to invalidate old caches
+BUILD_VERSION = 4  # bump when the manifest format changes, to invalidate old caches
 SEASON_ASSIGN = re.compile(r"^\s*SEASON\s*=", re.M)
 TEAM_ASSIGN = re.compile(r"^\s*TEAM\s*=", re.M)
+PY_CELL = re.compile(r"^# %%(.*)$", re.M)
 TITLE_CALL = re.compile(r"(?:set_title|plt\.title|suptitle)\(\s*(f?)(['\"])(.+?)\2")
 
 
 # ---------- catalogue --------------------------------------------------------
+
+def load_source(path: Path):
+    """A notebook, or a .py script whose "# %% Title" markers become cells + "## Title" headings."""
+    if path.suffix != ".py":
+        return nbformat.read(path, as_version=4)
+    text = path.read_text()
+    marks = list(PY_CELL.finditer(text))
+    cells = []
+    for i, m in enumerate(marks):
+        body = text[m.end():marks[i + 1].start() if i + 1 < len(marks) else len(text)].strip("\n")
+        if m.group(1).strip():
+            cells.append(nbformat.v4.new_markdown_cell("## " + m.group(1).strip()))
+        if body.strip():
+            cells.append(nbformat.v4.new_code_cell(body))
+    if not marks:
+        cells.append(nbformat.v4.new_code_cell(text))
+    # some scripts call plt.show() in a module; the inline backend still captures those figures
+    return nbformat.v4.new_notebook(cells=cells)
+
 
 def detect_scope(nb) -> str:
     code = [c.source for c in nb.cells if c.cell_type == "code"]
@@ -59,9 +82,9 @@ def analyses() -> list[dict]:
         for e in entries:
             path = REPO / e["notebook"]
             available = path.exists()
-            scope = e.get("scope") or (detect_scope(nbformat.read(path, as_version=4)) if available else None)
-            out.append({"id": Path(e["notebook"]).stem, "chapter": chapter, "title": e["title"],
-                        "notebook": e["notebook"], "scope": scope, "available": available})
+            scope = e.get("scope") or (detect_scope(load_source(path)) if available else None)
+            out.append({**e, "id": e.get("id") or Path(e["notebook"]).stem, "chapter": chapter,
+                        "scope": scope, "available": available})
     return out
 
 
@@ -124,8 +147,16 @@ def data_team_code(team: str, season: str) -> str:
     return "CHA" if "CHA" in codes and "CHO" not in codes else "CHO"
 
 
-def inject_params(nb, params: dict) -> None:
-    """Insert a parameter cell right after the notebook's own SEASON assignment."""
+def inject_params(nb, params: dict, a: dict) -> None:
+    """Insert a parameter cell right after the notebook's own SEASON assignment.
+
+    Scripts that take the season on the command line instead ("season_arg" in config.py)
+    get sys.argv set in a first cell, as if run with e.g. `--season 18-19`."""
+    if a.get("season_arg"):
+        src = (f"# injected by frontend/build.py\nimport sys\n"
+               f"sys.argv = [{Path(a['notebook']).name!r}, {a['season_arg']!r}, {params['SEASON']!r}]\n")
+        nb.cells.insert(0, nbformat.v4.new_code_cell(src))
+        return
     idx = next(i for i, c in enumerate(nb.cells)
                if c.cell_type == "code" and SEASON_ASSIGN.search(c.source))
     lines = ["# injected by frontend/build.py (not part of the notebook on disk)"]
@@ -162,17 +193,18 @@ def run_analysis(a: dict, season: str = DEFAULT_SEASON, team: str | None = None,
     src_nb = REPO / a["notebook"]
     out_dir = BUILD / key / a["id"]
     manifest_path = out_dir / "manifest.json"
-    deps_mtime = newest_mtime(src_nb, REPO / "data")
+    # a script may import helpers from its own folder, so any change there invalidates the cache
+    deps_mtime = newest_mtime(src_nb.parent if src_nb.suffix == ".py" else src_nb, REPO / "data")
 
     if manifest_path.exists() and not force:
         cached = json.loads(manifest_path.read_text())
         if cached.get("version") == BUILD_VERSION and cached.get("deps_mtime", 0) >= deps_mtime:
             return cached
 
-    nb = nbformat.read(src_nb, as_version=4)
+    nb = load_source(src_nb)
     sync_sandbox()
     if params:
-        inject_params(nb, params)
+        inject_params(nb, params, a)
 
     run_dir = SANDBOX / Path(a["notebook"]).parent
     print(f"  running {a['notebook']} [{key}] ...", flush=True)
@@ -185,7 +217,14 @@ def run_analysis(a: dict, season: str = DEFAULT_SEASON, team: str | None = None,
     (out_dir / "img").mkdir(parents=True)
     nbformat.write(nb, out_dir / "executed.ipynb")
 
+    show_text, hidden = a.get("show_text", False), set(a.get("hide_sections", []))
     groups, errors, section, n = [], [], None, 0
+
+    def add(item):
+        if not groups or groups[-1]["heading"] != section:
+            groups.append({"heading": section, "items": []})
+        groups[-1]["items"].append(item)
+
     for i, cell in enumerate(nb.cells):
         if cell.cell_type == "markdown":
             # "## Section" headings become h2s; a lone "# Notebook title" would just repeat the h1
@@ -199,16 +238,21 @@ def run_analysis(a: dict, season: str = DEFAULT_SEASON, team: str | None = None,
         for o in cell.get("outputs", []):
             if o.get("output_type") == "error":
                 errors.append({"cell": i, "error": f"{o.get('ename')}: {o.get('evalue')}"[:300]})
+            if section in hidden:
+                continue
+            if show_text and o.get("output_type") == "stream" and o.get("name") == "stdout":
+                text = o["text"] if isinstance(o["text"], str) else "".join(o["text"])
+                if text.strip():
+                    add({"type": "text", "text": text.strip("\n"), "cell": i})
+                continue
             png = o.get("data", {}).get("image/png") if "data" in o else None
             if not png:
                 continue
             n += 1
             name = f"img/{n:02d}.png"
             (out_dir / name).write_bytes(base64.b64decode(png))
-            if not groups or groups[-1]["heading"] != section:
-                groups.append({"heading": section, "images": []})
-            groups[-1]["images"].append({"src": f"/build/{key}/{a['id']}/{name}",
-                                         "caption": titles[k] if k < len(titles) else "", "cell": i})
+            add({"type": "img", "src": f"/build/{key}/{a['id']}/{name}",
+                 "caption": titles[k] if k < len(titles) else "", "cell": i})
             k += 1
 
     manifest = {

@@ -2,7 +2,7 @@
 
 A minimal local web page that shows the charts from the project notebooks, organized for the presentation:
 
-- **Sidebar:** chapters in talk order (1 · The Data, 2 · Archetypes, 3 · Team Builds, 4 · Extras). **← / →** steps through analyses like slides.
+- **Sidebar:** chapters in talk order (1 · The Data, 2 · Archetypes, 3 · Team Builds, 4 · Anomalies, 5 · Extras). **← / →** steps through analyses like slides.
 - **h1:** the analysis (e.g. *K-Means*). **h2:** the notebook's own `##` section headings, each followed by its charts.
 - **Pickers appear only when the analysis uses them.** A season-level analysis shows *Season*, and a team-level one shows *Team + Season*. The chosen season and team stay selected as you move between analyses.
 
@@ -38,6 +38,9 @@ When the page runs a notebook, it inserts a cell directly below the notebook's o
 - **Chapter 3 is already wired up.** `config.py` expects `notebooks/team-builds/archetype_mix.ipynb` and `notebooks/team-builds/team_gaps.ipynb`. Notebooks that don't exist yet are hidden, and each one appears in the sidebar as soon as its file is created.
 
 To rename, reorder or add analyses, edit `CHAPTERS` in `config.py`.
+
+### Python scripts as analyses
+An analysis can also be a `.py` script split into `# %% Title` cells, like `notebooks/anomly-detection/present_results.py`. Each `# %% Title` becomes a `##` section. That script has no `SEASON =` line; it takes `--season` on the command line. So its `config.py` entry sets `"scope": "season", "season_arg": "--season"`, and the page passes the picked season as that flag. With `"show_text": True`, printed output (the anomaly tables and explanations) is shown between the charts. `"hide_sections"` hides the output of setup and file-saving steps.
 
 ## How it works
 
