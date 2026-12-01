@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA Player Archetypes</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1b1b1f; --muted: #66666e;
+    --border: #e2e2de; --accent: #c8102e; --active-bg: #fbe8eb;
+    --badge-bg: #fff4e0; --badge-text: #8a5300; --ok-bg: #e6f4ea; --ok-text: #1e6b34;
+    --err-bg: #fdecec; --err-text: #9b1c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --surface: #1c1c20; --text: #ececef; --muted: #a0a0aa;
+      --border: #2e2e34; --accent: #ff4d5e; --active-bg: #3a1a20;
+      --badge-bg: #3a2c10; --badge-text: #f5c26b; --ok-bg: #16301f; --ok-text: #7fd49a;
+      --err-bg: #3a1717; --err-text: #f39a9a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+
+  nav { background: var(--surface); border-right: 1px solid var(--border); padding: 20px 12px;
+        position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  nav .brand { font-weight: 700; padding: 0 8px 16px; }
+  nav .chapter { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+                 color: var(--muted); padding: 16px 8px 4px; }
+  nav button { display: flex; justify-content: space-between; align-items: center; width: 100%;
+               text-align: left; font: inherit; color: var(--text); background: none; border: 0;
+               padding: 6px 8px 6px 18px; border-radius: 8px; cursor: pointer; }
+  nav button:hover { background: var(--bg); }
+  nav button.active { background: var(--active-bg); color: var(--accent); font-weight: 600; }
+  nav .tag { font-size: .68rem; color: var(--muted); font-weight: 500; }
+  nav .hint { color: var(--muted); font-size: .75rem; padding: 24px 8px 0; }
+
+  main { padding: 28px 32px 64px; max-width: 1200px; width: 100%; }
+  h1 { font-size: 2.2rem; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .crumb { color: var(--muted); font-size: .9rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 8px; }
+  .controls[hidden] { display: none; }
+  select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+           background: var(--surface); color: var(--text); }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 24px;
+          color: var(--muted); font-size: .85rem; }
+  .meta code { font-size: .8rem; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+  .badge.static { background: var(--badge-bg); color: var(--badge-text); }
+  .badge.scoped { background: var(--ok-bg); color: var(--ok-text); }
+  .badge.err { background: var(--err-bg); color: var(--err-text); cursor: help; }
+  h2 { font-size: 1.35rem; margin: 32px 0 12px; padding-top: 16px; border-top: 2px solid var(--border); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+  figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; cursor: zoom-in; display: block; }
+  pre.out { grid-column: 1 / -1; margin: 0; background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px 14px; overflow-x: auto; font-size: .78rem; line-height: 1.45; }
+  figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+  .empty, .status { color: var(--muted); }
+  .status { padding: 48px 0; text-align: center; }
+  .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--accent);
+             border-radius: 50%; animation: spin .9s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; }
+  .pager button { font: inherit; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+                  border-radius: 10px; padding: 10px 14px; cursor: pointer; max-width: 48%; text-align: left; }
+  .pager button:last-child { text-align: right; margin-left: auto; }
+  .pager small { display: block; color: var(--muted); font-size: .75rem; }
+  #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none;
+              align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 16px; }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+    nav .hint { display: none; }
+    main { padding: 20px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav id="nav"><div class="brand">NBA Player Archetypes</div></nav>
+  <main>
+    <div class="crumb" id="crumb"></div>
+    <h1 id="title">Loading…</h1>
+    <div class="controls" id="controls" hidden>
+      <label id="teamWrap">Team <select id="team"></select></label>
+      <label id="seasonWrap">Season <select id="season"></select></label>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div id="content"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+</div>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fullSeason = (s) => "20" + s; // "18-19" -> "2018-19"
+const SCOPE_TAG = { fixed: "", all: "all seasons", season: "season", team: "team" };
+
+let nav, state = {}, reqId = 0;
+
+async function init() {
+  nav = await (await fetch("/api/nav")).json();
+  $("#team").innerHTML = nav.teams.map((t) => `<option value="${t.code}">${esc(t.name)}</option>`).join("");
+  $("#season").innerHTML = nav.seasons.map((s) => `<option value="${s}">${fullSeason(s)}</option>`).join("");
+
+  let html = '<div class="brand">NBA Player Archetypes</div>', chapter = null;
+  for (const a of nav.analyses) {
+    if (a.chapter !== chapter) { chapter = a.chapter; html += `<div class="chapter">${esc(chapter)}</div>`; }
+    html += `<button data-id="${a.id}">${esc(a.title)}<span class="tag">${SCOPE_TAG[a.scope] || ""}</span></button>`;
+  }
+  html += '<div class="hint">← / → to move between analyses</div>';
+  $("#nav").innerHTML = html;
+  $("#nav").onclick = (e) => { const b = e.target.closest("button"); if (b) go({ id: b.dataset.id }); };
+  $("#team").onchange = () => go({ team: $("#team").value });
+  $("#season").onchange = () => go({ season: $("#season").value });
+
+  // URL: #/<id>?season=18-19&team=DEN  (season/team persist while moving between analyses)
+  const [path, qs] = location.hash.replace(/^#\/?/, "").split("?");
+  const q = new URLSearchParams(qs || "");
+  state = {
+    id: nav.analyses.some((a) => a.id === path) ? path : nav.analyses[0].id,
+    season: nav.seasons.includes(q.get("season")) ? q.get("season") : nav.default_season,
+    team: nav.teams.some((t) => t.code === q.get("team")) ? q.get("team") : nav.teams[0].code,
+  };
+  render();
+}
+
+function go(patch) { Object.assign(state, patch); render(); }
+
+function step(dir) {
+  const i = nav.analyses.findIndex((a) => a.id === state.id) + dir;
+  if (i >= 0 && i < nav.analyses.length) { go({ id: nav.analyses[i].id }); window.scrollTo(0, 0); }
+}
+
+async function render() {
+  const a = nav.analyses.find((x) => x.id === state.id), id = ++reqId;
+  const usesSeason = a.scope === "season" || a.scope === "team", usesTeam = a.scope === "team";
+  history.replaceState(null, "", `#/${a.id}?season=${state.season}&team=${state.team}`);
+
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.id === a.id));
+  $("#crumb").textContent = a.chapter;
+  $("#title").textContent = a.title;
+  $("#controls").hidden = !usesSeason;
+  $("#teamWrap").hidden = !usesTeam;
+  $("#team").value = state.team;
+  $("#season").value = state.season;
+  $("#meta").innerHTML = "";
+  $("#pager").innerHTML = pagerHTML();
+  $("#content").innerHTML = `<div class="status"><div class="spinner"></div>Loading charts…<br>
+    <small>The first time an analysis is opened for a season or team, its notebook runs (usually under a minute).</small></div>`;
+
+  const params = new URLSearchParams({ id: a.id, ...(usesSeason && { season: state.season }), ...(usesTeam && { team: state.team }) });
+  let m;
+  try {
+    const r = await fetch(`/api/analysis?${params}`);
+    m = await r.json();
+    if (!r.ok) throw new Error(m.error || r.statusText);
+  } catch (e) {
+    if (id === reqId) $("#content").innerHTML = `<div class="status">Couldn't load this analysis: ${esc(e.message)}</div>`;
+    return;
+  }
+  if (id !== reqId) return; // selection changed while this was loading
+
+  const scope = {
+    fixed: `<span class="badge static" title="This notebook doesn't define SEASON, so it uses its own built-in data">Fixed data · not season-aware</span>`,
+    all: `<span class="badge scoped">All seasons</span>`,
+    season: `<span class="badge scoped">League · ${fullSeason(m.season)}</span>`,
+    team: `<span class="badge scoped">${esc(m.team_name)} · ${fullSeason(m.season)}</span>`,
+  }[m.scope];
+  const errs = m.errors.length
+    ? `<span class="badge err" title="${esc(m.errors.map((e) => `cell ${e.cell}: ${e.error}`).join("\n"))}">${m.errors.length} cell error${m.errors.length > 1 ? "s" : ""}</span>` : "";
+  $("#meta").innerHTML = `${scope}${errs}<code>${esc(m.notebook)}</code>`;
+
+  $("#content").innerHTML = m.groups.length ? m.groups.map((g) => `
+    ${g.heading && g.heading !== a.title ? `<h2>${esc(g.heading)}</h2>` : ""}
+    <div class="grid">${g.items.map((it) => it.type === "text"
+      ? `<pre class="out">${esc(it.text)}</pre>`
+      : `<figure><img src="${it.src}" alt="${esc(it.caption || g.heading || a.title)}" loading="lazy">
+        ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`).join("")
+    : `<p class="empty">This notebook didn't produce any charts.</p>`;
+}
+
+function pagerHTML() {
+  const i = nav.analyses.findIndex((a) => a.id === state.id), p = nav.analyses[i - 1], n = nav.analyses[i + 1];
+  return (p ? `<button onclick="step(-1)"><small>← Previous</small>${esc(p.title)}</button>` : "<span></span>")
+       + (n ? `<button onclick="step(1)"><small>Next →</small>${esc(n.title)}</button>` : "");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return lb.classList.remove("open");
+  if (e.target.tagName === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
+});
+
+const lb = $("#lightbox");
+$("#content").addEventListener("click", (e) => {
+  if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
+});
+lb.onclick = () => lb.classList.remove("open");
+
+init();
+</script>
+</body>
+</html>
