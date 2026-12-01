@@ -185,9 +185,17 @@ def run_analysis(a: dict, season: str = DEFAULT_SEASON, team: str | None = None,
     src_nb = REPO / a["notebook"]
     out_dir = BUILD / key / a["id"]
     manifest_path = out_dir / "manifest.json"
+
+    # run prerequisites first (e.g. PCA writes the scores K-Means reads); a rebuilt prerequisite
+    # has a newer manifest, which invalidates this analysis's cache below
+    need_manifests = []
+    for nid in a.get("needs", []):
+        n = get_analysis(nid)
+        run_analysis(n, season, team, force=force)
+        need_manifests.append(BUILD / cache_key(n, season, team)[0] / n["id"] / "manifest.json")
     # a script may import helpers from its folder or from notebooks/, so changes there invalidate the cache
     deps = (src_nb.parent, REPO / "notebooks") if src_nb.suffix == ".py" else (src_nb,)
-    deps_mtime = newest_mtime(*deps, REPO / "data")
+    deps_mtime = newest_mtime(*deps, REPO / "data", *need_manifests)
 
     if manifest_path.exists() and not force:
         cached = json.loads(manifest_path.read_text())

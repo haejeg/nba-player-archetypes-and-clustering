@@ -8,6 +8,7 @@ Set "scope": "all" for a notebook that covers every season at once (no pickers, 
 
 "notebook" may also be a .py script split into "# %% Title" cells. Optional per-analysis keys:
   id            - URL id (default: the file name)
+  needs         - ids of analyses to run first for the same season/team (their output files feed this one)
   show_text     - also show printed output (tables, explanations) between the charts
   hide_sections - section titles whose output is not shown (e.g. setup or file-saving steps)
 
@@ -31,7 +32,8 @@ CHAPTERS = [
     ]),
     ("2 · Archetypes", [
         {"title": "PCA", "notebook": "notebooks/exploratory-data-analysis/principal-component-analysis.ipynb"},
-        {"title": "K-Means", "notebook": "notebooks/archetypes/kmeans.ipynb"},
+        {"title": "K-Means", "notebook": "notebooks/archetypes/kmeans.ipynb",
+         "needs": ["principal-component-analysis"]},  # reads pca_scores_{SEASON}.csv
         {"title": "Decision Tree", "notebook": "notebooks/archetypes/percentile-decision-tree.ipynb"},
         {"title": "Shooting Profiles", "notebook": "notebooks/exploratory-data-analysis/initial_shooting_data_analysis.ipynb"},
     ]),

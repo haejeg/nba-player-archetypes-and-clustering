@@ -37,7 +37,7 @@ When the page runs a notebook, it inserts a cell directly below the notebook's o
 - **Team-level** (archetype mix, team gaps): fit or label on the whole league for that season, then select `TEAM`'s players. Traded players are `advanced_Team == '2TM'/'3TM'`; `multi-season/player_team_minutes.csv` lists the teams they actually played for.
 - **Chapter 3 is already wired up.** `config.py` expects `notebooks/team-builds/archetype_mix.ipynb` and `notebooks/team-builds/team_gaps.ipynb`. Notebooks that don't exist yet are hidden, and each one appears in the sidebar as soon as its file is created.
 
-To rename, reorder or add analyses, edit `CHAPTERS` in `config.py`.
+To rename, reorder or add analyses, edit `CHAPTERS` in `config.py`. If an analysis reads a file another one writes, list the writer under `"needs"` so it runs first for the same season/team. K-Means is set up this way: PCA writes `pca_scores_{SEASON}.csv`, and K-Means reads it.
 
 ### Python scripts as analyses
 An analysis can also be a `.py` script split into `# %% Title` cells. Each `# %% Title` becomes a `##` section, and scope is detected from `SEASON =` / `TEAM =` lines the same way as for notebooks. With `"show_text": True` in `config.py`, printed output (tables, explanations) is shown between the charts. `"hide_sections"` hides the output of steps such as setup.
