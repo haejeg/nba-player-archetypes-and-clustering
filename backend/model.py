@@ -134,6 +134,7 @@ STATS = [
 ]
 STAT_KEYS = [s[0] for s in STATS]
 MIN_3PA, MIN_FTA = 50, 25  # season attempts needed before 3P% / FT% are ranked (1-for-1 isn't 100%)
+STANDOUTS = 4  # starred stats in the player drawer: biggest |z| vs same-season archetype peers
 
 
 def _num(x, nd=3):
@@ -230,6 +231,16 @@ class Model:
         self.n_all = S.groupby(ga).count()
         self.league_pct = S.groupby(df["Season"]).rank(pct=True) * 100  # vs every player that season
 
+        # "positive" anomaly filter: above the same-season archetype median in each starred standout stat
+        # (top STANDOUTS by |z|, same rule as player()); TOV/G may be on either side of the median
+        absz = self.z_season.drop(columns="g").abs().to_numpy()
+        top = np.argsort(-np.nan_to_num(absz, nan=-np.inf), axis=1, kind="stable")[:, :STANDOUTS]
+        above = (S > S.groupby(gs).transform("median")).drop(columns="g").to_numpy()
+        cols = [k for k in STAT_KEYS if k != "g"]
+        df["standouts"] = [[cols[j] for j in top[i] if not np.isnan(absz[i, j])] for i in range(len(df))]
+        df["positive"] = [all(cols[j] == "tov" or above[i, j] for j in top[i] if not np.isnan(absz[i, j]))
+                          for i in range(len(df))]
+
         # team label: traded players list every team they played for, most minutes first
         mins = pd.read_csv(DATA / "player_team_minutes.csv")
         mins = mins[mins["Season"] >= START_SEASON]
@@ -260,6 +271,7 @@ class Model:
             "pid": r["player_id"], "player": r["Player"], "season": r["Season"], "teams": r["teams"],
             "pos": r["advanced_Pos"], "age": _num(r["advanced_Age"], 0), "arch": r["arch"], "second": r["second"],
             "unusual": _num(r["unusual"], 1), "hybrid": _num(r["hybrid"], 3), "anomaly": bool(r["anomaly"]),
+            "positive": bool(r["positive"]),
             "v": [_num(x, 1) for x in self.S.iloc[i].values],
             "r": [None if pd.isna(x) else int(x) for x in rk.iloc[i].values],
         }
@@ -294,8 +306,6 @@ class Model:
             }
 
         stats = [stat_block(j, k) for j, k in enumerate(STAT_KEYS)]
-        standouts = sorted((s for s in stats if s["z"] is not None and s["key"] != "g"),
-                           key=lambda s: -abs(s["z"]))[:4]
 
         # nearest player-seasons in style space (other players only, best season per player)
         d = np.linalg.norm(self.P - self.P[i], axis=1)
@@ -318,7 +328,7 @@ class Model:
                               for c in range(K)), key=lambda x: -x["share"])
         return {
             **self._row(i), "anomaly_why": r["anomaly_why"], "stats": stats,
-            "standouts": [s["key"] for s in standouts], "comps": comps, "career": career,
+            "standouts": r["standouts"], "comps": comps, "career": career,
             "resemblance": resemblance,
             "peers_season": int(((df["arch"] == arch) & (df["Season"] == season)).sum()),
             "peers_all": int((df["arch"] == arch).sum()),

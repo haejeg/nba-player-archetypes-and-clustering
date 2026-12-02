@@ -32,7 +32,7 @@ function readState(q) {
     set: COLSETS[q.set] ? q.set : "box",
     sort: q.sort || "mp",
     dir: q.dir === "asc" ? "asc" : "desc",
-    anom: q.anom === "1",
+    anom: q.anom === "1" || q.anom === "pos" ? q.anom : "",  // "" | "1" (all anomalies) | "pos" (row.positive, set in backend/model.py)
     p: q.p || "",
   };
 }
@@ -41,7 +41,7 @@ function syncHash() {
   setHash("players", {
     season: S.season, arch: S.arch, team: S.team, q: S.q, scope: S.scope === "all" ? "all" : "",
     set: S.set === "box" ? "" : S.set, sort: S.sort === "mp" ? "" : S.sort, dir: S.dir === "desc" ? "" : S.dir,
-    anom: S.anom ? "1" : "", p: S.p,
+    anom: S.anom, p: S.p,
   });
 }
 
@@ -75,8 +75,13 @@ export async function render(el, { q }) {
         <div class="seg" id="pSet">${Object.entries(COLSETS).map(([k, v]) =>
           `<button data-v="${k}" class="${S.set === k ? "on" : ""}">${v.label}</button>`).join("")}</div>
       </div>
-      <label class="check" title="Flagged as a consensus anomaly by the anomaly-detection pipeline">
-        <input type="checkbox" id="pAnom"${S.anom ? " checked" : ""}> Anomalies only</label>
+      <div class="field">Anomalies
+        <div class="seg" id="pAnom">
+          <button data-v="" class="${!S.anom ? "on" : ""}">All players</button>
+          <button data-v="1" class="${S.anom === "1" ? "on" : ""}" title="Flagged as a consensus anomaly by the anomaly-detection pipeline">Anomalies</button>
+          <button data-v="pos" class="${S.anom === "pos" ? "on" : ""}" title="Consensus anomalies above their archetype's same-season median in every ★ standout stat (TOV/G may be either side)">Positive</button>
+        </div>
+      </div>
     </div>
     <div class="chips" id="pChips"></div>
     <div id="pArch"></div>
@@ -87,7 +92,10 @@ export async function render(el, { q }) {
   $("#pSeason").onchange = (e) => { S.season = e.target.value; shown = PAGE; load(); };
   $("#pTeam").onchange = (e) => { S.team = e.target.value; shown = PAGE; draw(); };
   $("#pSearch").oninput = (e) => { S.q = e.target.value; shown = PAGE; draw(); };
-  $("#pAnom").onchange = (e) => { S.anom = e.target.checked; shown = PAGE; draw(); };
+  $("#pAnom").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    S.anom = b.dataset.v; $$("#pAnom button").forEach((x) => x.classList.toggle("on", x === b)); shown = PAGE; draw();
+  };
   $("#pScope").onclick = (e) => {
     const b = e.target.closest("button"); if (!b) return;
     S.scope = b.dataset.v; $$("#pScope button").forEach((x) => x.classList.toggle("on", x === b)); load();
@@ -122,7 +130,7 @@ function filtered(ignoreArch = false) {
   return data.rows.filter((r) =>
     (ignoreArch || !S.arch || r.arch === S.arch) &&
     (!S.team || r.teams.includes(S.team)) &&
-    (!S.anom || r.anomaly) &&
+    (!S.anom || (r.anomaly && (S.anom !== "pos" || r.positive))) &&
     (!q || norm(r.player).includes(q)));
 }
 
