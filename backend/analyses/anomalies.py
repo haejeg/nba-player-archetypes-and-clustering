@@ -2,7 +2,7 @@
 
 Uses notebooks/anomly-detection/anomaly_pipeline.py unchanged. The first sections are for SEASON
 (the page's Season picker); the rest cover all seasons and are the same on every season's page.
-Runs from frontend/build/_sandbox/frontend/analyses/, a mirror of the repo, like the notebooks.
+Runs from backend/build/_sandbox/backend/analyses/, a mirror of the repo, like the notebooks.
 """
 # %% Setup
 import sys

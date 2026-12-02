@@ -4,7 +4,7 @@ Analyses are .ipynb notebooks or plain .py scripts split into "# %% Title" cells
 "# %% Title" becomes a "## Title" heading, like a notebook section).
 
 The original notebooks and data/ are never modified:
-  * data/ and notebooks/ are mirrored into frontend/build/_sandbox and executed there,
+  * data/ and notebooks/ are mirrored into backend/build/_sandbox and executed there,
     so any CSV a notebook writes (e.g. pca_scores.csv) lands in the sandbox.
   * SEASON / TEAM are injected into an in-memory copy of a notebook, and only if that
     notebook already defines them itself (see README.md). The injected cell goes right
@@ -16,10 +16,10 @@ Each notebook's scope decides how often it runs (and what pickers the page shows
   team      -> per team-season build/<season>/<team>/<id>/
 
 Usage:
-  python frontend/build.py                          # every analysis, default season (team-level: --team needed)
-  python frontend/build.py --season 18-19 --team DEN
-  python frontend/build.py --all-seasons            # all season-level analyses for every season
-  python frontend/build.py --all-seasons --all-teams # everything (slow)
+  python backend/build.py                          # every analysis, default season (team-level: --team needed)
+  python backend/build.py --season 18-19 --team DEN
+  python backend/build.py --all-seasons            # all season-level analyses for every season
+  python backend/build.py --all-seasons --all-teams # everything (slow)
 """
 from __future__ import annotations
 
@@ -126,8 +126,8 @@ def newest_mtime(*paths: Path) -> float:
 
 
 def sync_sandbox() -> None:
-    """Mirror data/, notebooks/ and frontend/analyses/ into the sandbox (copy only files that changed)."""
-    for top in ("data", "notebooks", "frontend/analyses"):
+    """Mirror data/, notebooks/ and backend/analyses/ into the sandbox (copy only files that changed)."""
+    for top in ("data", "notebooks", "backend/analyses"):
         src_root, dst_root = REPO / top, SANDBOX / top
         for src in src_root.rglob("*"):
             if not src.is_file() or ".ipynb_checkpoints" in src.parts:
@@ -151,7 +151,7 @@ def inject_params(nb, params: dict) -> None:
     """Insert a parameter cell right after the notebook's own SEASON assignment."""
     idx = next(i for i, c in enumerate(nb.cells)
                if c.cell_type == "code" and SEASON_ASSIGN.search(c.source))
-    lines = ["# injected by frontend/build.py (not part of the notebook on disk)"]
+    lines = ["# injected by backend/build.py (not part of the notebook on disk)"]
     lines += [f"{k} = {v!r}" for k, v in params.items()]
     nb.cells.insert(idx + 1, nbformat.v4.new_code_cell("\n".join(lines) + "\n"))
 
@@ -178,6 +178,16 @@ def cache_key(a: dict, season: str, team: str | None) -> tuple[str, dict]:
     if a["scope"] == "season":
         return f"{season}/_league", {"SEASON": season}
     return "_static", {}
+
+
+def load_built(a: dict, season: str = DEFAULT_SEASON, team: str | None = None) -> dict | None:
+    """The saved result of an earlier build, without running anything (None if never built)."""
+    key, _ = cache_key(a, season, team)
+    path = BUILD / key / a["id"] / "manifest.json"
+    if not path.exists():
+        return None
+    manifest = json.loads(path.read_text())
+    return manifest if manifest.get("version") == BUILD_VERSION else None
 
 
 def run_analysis(a: dict, season: str = DEFAULT_SEASON, team: str | None = None, force: bool = False) -> dict:

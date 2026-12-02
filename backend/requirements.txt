@@ -1,0 +1,10 @@
+# Players / Teams API (model.py)
+pandas
+numpy
+scikit-learn
+# Presentation page: running the notebooks headlessly (build.py)
+nbclient
+nbformat
+ipykernel
+matplotlib
+seaborn

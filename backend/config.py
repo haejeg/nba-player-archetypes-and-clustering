@@ -19,8 +19,9 @@ Order matters within a run: kmeans.ipynb reads the pca_scores.csv written by the
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-FRONTEND = REPO / "frontend"
-BUILD = FRONTEND / "build"
+BACKEND = REPO / "backend"
+FRONTEND = REPO / "frontend"          # static files only (index.html, css/, js/)
+BUILD = BACKEND / "build"             # executed notebooks + extracted charts (git-ignored)
 SANDBOX = BUILD / "_sandbox"  # private copy of data/ + notebooks/ so runs never touch the real files
 
 DEFAULT_SEASON = "25-26"
@@ -34,6 +35,9 @@ CHAPTERS = [
         {"title": "PCA", "notebook": "notebooks/exploratory-data-analysis/principal-component-analysis.ipynb"},
         {"title": "K-Means", "notebook": "notebooks/archetypes/kmeans.ipynb",
          "needs": ["principal-component-analysis"]},  # reads pca_scores_{SEASON}.csv
+        # one clustering over every season (13-14 onward), era-adjusted; also drives the Players/Teams pages
+        {"title": "K-Means Across Seasons", "notebook": "notebooks/archetypes/kmeans_across_seasons.ipynb",
+         "scope": "all"},
         {"title": "Decision Tree", "notebook": "notebooks/archetypes/percentile-decision-tree.ipynb"},
         {"title": "Shooting Profiles", "notebook": "notebooks/exploratory-data-analysis/initial_shooting_data_analysis.ipynb"},
     ]),
@@ -43,7 +47,7 @@ CHAPTERS = [
     ]),
     ("4 · Anomalies", [
         # wraps notebooks/anomly-detection/anomaly_pipeline.py so the Season picker changes the results
-        {"title": "Anomaly Detection", "notebook": "frontend/analyses/anomalies.py",
+        {"title": "Anomaly Detection", "notebook": "backend/analyses/anomalies.py",
          "show_text": True, "hide_sections": ["Setup", "Season", "Load"]},
     ]),
     ("5 · Extras", [
