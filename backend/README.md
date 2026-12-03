@@ -34,6 +34,10 @@ Every player-season with 500+ minutes since 2013-14, labelled with its archetype
   This covers minutes, games, per-game box score, FG%, 3P% (50+ attempts), FT% (25+), TS%, USG%, PER, BPM and Win Shares.
 - **Unusual (0–100)** is how far the player sits from the centre of their archetype, as a percentile of all that
   archetype's player-seasons. 100 is the most atypical.
+- **Arch rank (0–100)** is overall standing among the same archetype: the average of the player's percentiles in PTS,
+  REB, AST, STL, BLK, TOV (fewer is better), FG%, 3P%, FT%, TS%, USG%, PER, BPM and Win Shares, ranked again within the
+  group. It follows the season / all-seasons scope (`STANDING_STATS` in `model.py`). Unusual is about style; Arch rank
+  is about how good.
 - **Click a player** for the detail drawer. It shows the unusualness meter, the next-closest archetype (with a hybrid
   flag), resemblance to every archetype, and percentile bars for each stat vs. archetype peers. ★ marks the stats furthest
   from a typical peer. It also lists the nearest-style comps from any season and the player's archetype career path.

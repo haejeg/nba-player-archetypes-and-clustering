@@ -136,7 +136,8 @@ STATS = [
 ]
 STAT_KEYS = [s[0] for s in STATS]
 STAT_LABEL = {s[0]: s[2] for s in STATS}
-ANOMALY_UNUSUAL = 93  # anomaly = Unusual score (distance from own archetype centre, percentile) at or above this
+STANDING_STATS = ["pts", "trb", "ast", "stl", "blk", "tov", "fg", "fg3", "ft", "ts", "usg", "per", "bpm", "ws"]
+ANOMALY_UNUSUAL = 93 # anomaly = Unusual score (distance from own archetype centre, percentile) at or above this
 MIN_3PA, MIN_FTA = 50, 25  # season attempts needed before 3P% / FT% are ranked (1-for-1 isn't 100%)
 STANDOUTS = 4  # starred stats in the player drawer: biggest |z| vs same-season archetype peers
 
@@ -236,6 +237,14 @@ class Model:
         self.n_all = S.groupby(ga).count()
         self.league_pct = S.groupby(df["Season"]).rank(pct=True) * 100  # vs every player that season
 
+        # Arch rank (0-100): overall standing among archetype peers = the average of the player's percentiles in
+        # STANDING_STATS (TOV/G flipped, so fewer is better; 3P%/FT% skipped below the attempt minimums),
+        # re-ranked as a percentile inside the same group. Season scope vs same season, all scope vs every season.
+        for name, pct, grp in (("standing_season", self.pct_season, gs), ("standing_all", self.pct_all, ga)):
+            p = pct[STANDING_STATS].copy()
+            p["tov"] = 100 - p["tov"]
+            df[name] = p.mean(axis=1, skipna=True).groupby(grp).rank(pct=True) * 100
+
         # "positive" anomaly filter: above the same-season archetype median in each starred standout stat
         # (top STANDOUTS by |z|, same rule as player()); TOV/G may be on either side of the median
         absz = self.z_season.drop(columns="g").abs().to_numpy()
@@ -273,6 +282,7 @@ class Model:
             "pos": r["advanced_Pos"], "age": _num(r["advanced_Age"], 0), "arch": r["arch"], "second": r["second"],
             "unusual": _num(r["unusual"], 1), "hybrid": _num(r["hybrid"], 3), "anomaly": bool(r["anomaly"]),
             "positive": bool(r["positive"]),
+            "standing": _num(r["standing_season" if scope == "season" else "standing_all"], 1),
             "v": [_num(x, 1) for x in self.S.iloc[i].values],
             "r": [None if pd.isna(x) else int(x) for x in rk.iloc[i].values],
         }
@@ -330,6 +340,7 @@ class Model:
         return {
             **self._row(i), "anomaly_why": r["anomaly_why"] if isinstance(r["anomaly_why"], str) else None, "stats": stats,
             "standouts": r["standouts"], "comps": comps, "career": career,
+            "standing_season": _num(r["standing_season"], 1), "standing_all": _num(r["standing_all"], 1),
             "resemblance": resemblance,
             "peers_season": int(((df["arch"] == arch) & (df["Season"] == season)).sum()),
             "peers_all": int((df["arch"] == arch).sum()),

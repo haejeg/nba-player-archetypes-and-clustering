@@ -158,7 +158,7 @@ function draw() {
   const dir = S.dir === "asc" ? 1 : -1;
   const key = S.sort;
   const val = (r) => key === "player" ? norm(r.player) : key === "arch" ? META.byKey[r.arch].slot
-    : key === "unusual" ? r.unusual : key === "season" ? r.season : r.v[META.statIndex[key]];
+    : key === "unusual" ? r.unusual : key === "standing" ? r.standing : key === "season" ? r.season : r.v[META.statIndex[key]];
   rows.sort((a, b) => {
     const x = val(a), y = val(b);
     if (x === null || x === undefined) return 1;
@@ -172,7 +172,8 @@ function draw() {
   const peers = S.scope === "season" ? "same archetype, same season" : "same archetype, all seasons";
   const head = `<tr>${th("player", "Player", "l")}${S.season === "all" ? th("season", "Season", "l") : ""}${th("arch", "Archetype", "l")}${
     cols.map((k) => th(k, esc(stat(k).label), "", `Small number = rank among ${peers} (#1 = highest)`)).join("")}${
-    th("unusual", "Unusual", "", "How atypical the player is for their archetype: 100 = furthest from the archetype's centre of all its player-seasons")}</tr>`;
+    th("unusual", "Unusual", "", "How atypical the player is for their archetype: 100 = furthest from the archetype's centre of all its player-seasons")}${
+    th("standing", "Arch rank", "", `Overall standing among ${peers} (0-100): average percentile across PTS, REB, AST, STL, BLK, TOV (fewer is better), FG%, 3P%, FT%, TS%, USG%, PER, BPM and Win Shares`)}</tr>`;
 
   const body = rows.slice(0, shown).map((r) => {
     const sel = S.p === `${r.pid}:${r.season}` ? " sel" : "";
@@ -186,7 +187,9 @@ function draw() {
       ${S.season === "all" ? `<td class="l">${fullSeason(r.season)}</td>` : ""}
       <td class="l">${archPill(r.arch)}</td>${cells}
       <td><span class="unusual-cell" data-tip="${esc(`More atypical than ${Math.round(r.unusual)}% of ${archName(r.arch)}s. Next closest archetype: ${archName(r.second)}`)}">
-        ${Math.round(r.unusual)}<span class="mini-meter"><i style="width:${r.unusual}%"></i></span></span></td></tr>`;
+        ${Math.round(r.unusual)}<span class="mini-meter"><i style="width:${r.unusual}%"></i></span></span></td>
+      <td><span class="unusual-cell" data-tip="${esc(`Better overall than ${Math.round(r.standing ?? 0)}% of ${archName(r.arch)}s (${peers})`)}">
+        ${r.standing === null ? "–" : Math.round(r.standing)}<span class="mini-meter"><i style="width:${r.standing ?? 0}%"></i></span></span></td></tr>`;
   }).join("");
 
   $("#pTable").innerHTML = rows.length ? `
@@ -303,6 +306,17 @@ function drawPlayer(d, scope) {
         ${hybrid ? `<span class="badge warn" data-tip="Almost as close to ${esc(archName(d.second))} as to ${esc(aname)}">Hybrid: ${esc(archName(d.second))}</span>` : ""}
       </div>
     </div>
+
+    <section class="card">
+      <h3>How good for a ${esc(aname)}?</h3>
+      <div style="display:flex;align-items:baseline;gap:10px"><b style="font-size:1.6rem" class="num">${Math.round(d.standing_season)}</b>
+        <span class="muted">better overall than ${Math.round(d.standing_season)}% of the ${d.peers_season} ${esc(aname)}s this season
+          (${Math.round(d.standing_all)}% of all ${d.peers_all.toLocaleString()} seasons)</span></div>
+      <div class="meter"><i style="width:${d.standing_season}%"></i></div>
+      <div class="meter-scale"><span>bottom of the group</span><span>top of the group</span></div>
+      <p class="explain">Arch rank: the average of the player's percentiles vs same-archetype peers in PTS, REB, AST, STL,
+        BLK, TOV (fewer is better), FG%, 3P%, FT%, TS%, USG%, PER, BPM and Win Shares, ranked again within the group.</p>
+    </section>
 
     <section class="card">
       <h3>How unusual for a ${esc(aname)}?</h3>
