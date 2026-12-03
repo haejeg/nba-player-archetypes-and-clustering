@@ -395,6 +395,15 @@ class Model:
         T["champion"] = T["Season"].map(CHAMPIONS) == T["Team"]
         T["contender"] = T["champion"] | (T["WinPCT"] >= 0.60)
         T["n_rotation"] = T["n_rotation"].fillna(0)
+
+        # team Arch rank: minutes-weighted average of its players' Arch rank (vs same-archetype, same-season peers;
+        # 500+ minute players only), then its rank among that season's teams (#1 = highest)
+        stand = np.array([df["standing_season"].iat[r] if r is not None else np.nan for r in rows])
+        agg = (roster.assign(s=stand, w=np.where(np.isnan(stand), 0, roster["MP"]))
+                     .assign(sw=lambda x: x["s"].fillna(0) * x["w"]).groupby(g)[["sw", "w"]].sum())
+        T = T.merge((agg["sw"] / agg["w"].replace(0, np.nan)).rename("arch_agg").reset_index(), on=g, how="left")
+        T["arch_agg_rank"] = T.groupby("Season")["arch_agg"].rank(ascending=False, method="min")
+        T["n_season"] = T.groupby("Season")["Team"].transform("size")
         self.T, self.roster = T, roster
         self.mix_m, self.mix_u = mm.to_numpy(), mu.to_numpy()
         self.team_row = {(c, s): i for i, (c, s) in enumerate(zip(T["code"], T["Season"]))}
@@ -423,6 +432,9 @@ class Model:
             "winpct": _num(t["WinPCT"]), "champion": bool(t["champion"]), "contender": bool(t["contender"]),
             "team_bpm": _num(t["team_bpm"], 2), "top_usage": _num(t["top_usage"]),
             "n_rotation": int(t["n_rotation"]),
+            "arch_agg": _num(t["arch_agg"], 1),
+            "arch_agg_rank": None if pd.isna(t["arch_agg_rank"]) else int(t["arch_agg_rank"]),
+            "n_season": int(t["n_season"]),
             "mix_minutes": [_num(x) for x in self.mix_m[i]], "mix_usage": [_num(x) for x in self.mix_u[i]],
         }
         if roster_size:
@@ -430,6 +442,8 @@ class Model:
             out["roster"] = [{"pid": p["player_id"], "player": p["Player"], "arch": p["arch"],
                               "mp": _num(p["MP"], 0), "min_share": _num(p["minutes_share"]),
                               "usg_share": _num(p["usage_share"]), "bpm": _num(p["advanced_BPM"], 1),
+                              "standing": _num(self.df["standing_season"].iat[self.row_of[(p["player_id"], p["Season"])]], 1)
+                                          if (p["player_id"], p["Season"]) in self.row_of else None,
                               "has_profile": (p["player_id"], p["Season"]) in self.row_of}
                              for _, p in r.head(roster_size).iterrows()]
         return out

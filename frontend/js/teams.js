@@ -4,6 +4,8 @@ import {
   stackBar, archLegend, loading, errorBox, seasonOptions,
 } from "./lib.js";
 
+const TIP = "Minutes-weighted average of the players' Arch rank (overall standing among their archetype that season, 0-100; 500+ minute players). Small number = rank among that season's teams";
+
 const BASES = {
   blend: { label: "Both", tip: "Average of roster mix and playing style" },
   mix: { label: "Roster mix", tip: "Share of team minutes and of team plays used by each archetype" },
@@ -16,7 +18,9 @@ const POOLS = {
   champions: "Champions only",
 };
 
-let S = {}, root = null, req = 0;
+let S = {}, root = null, req = 0, LEAGUE = null;
+const archAgg = (t) => t.arch_agg === null ? "–" : `${Math.round(t.arch_agg)}`;
+const archAggRank = (t) => t.arch_agg_rank ? `#${t.arch_agg_rank}/${t.n_season}` : "";
 
 function readState(q) {
   return {
@@ -26,11 +30,13 @@ function readState(q) {
     pool: POOLS[q.pool] ? q.pool : "past",
     other: q.other === "1",
     cmp: Math.max(0, parseInt(q.cmp || "0", 10) || 0),
+    lsort: q.lsort === "arch" ? "arch" : "record",
   };
 }
 function syncHash() {
   setHash("teams", { season: S.season, team: S.team, basis: S.basis === "blend" ? "" : S.basis,
-    pool: S.pool === "past" ? "" : S.pool, other: S.other ? "1" : "", cmp: S.cmp ? String(S.cmp) : "" });
+    pool: S.pool === "past" ? "" : S.pool, other: S.other ? "1" : "", cmp: S.cmp ? String(S.cmp) : "",
+    lsort: S.lsort === "arch" ? "arch" : "" });
 }
 
 export function unmount() {}
@@ -84,6 +90,7 @@ async function loadAll() {
   catch (e) { $("#tLeague").innerHTML = errorBox(e); return; }
   if (!root?.isConnected) return;
   if (!S.team) { S.team = league.teams[0].code; $("#tTeam").value = S.team; } // default: best record
+  LEAGUE = league;
   drawLeague(league);
   loadTeam();
 }
@@ -108,7 +115,8 @@ function rosterList(t) {
       <span class="who">${archDot(p.arch)}${p.has_profile
         ? `<a href="#/players?season=${t.season}&p=${p.pid}:${t.season}" data-tip="${esc(archName(p.arch))}">${esc(p.player)}</a>`
         : `<span data-tip="Under 500 minutes, not labelled">${esc(p.player)}</span>`}</span>
-      <span class="muted small num">${Math.round(p.mp).toLocaleString()} min · ${pct0(p.usg_share)} plays</span></div>`).join("")}</div>`;
+      <span class="muted small num">${Math.round(p.mp).toLocaleString()} min · ${pct0(p.usg_share)} plays${
+        p.standing !== null ? ` · <span data-tip="Arch rank: overall standing among ${esc(archName(p.arch))}s that season">AR ${Math.round(p.standing)}</span>` : ""}</span></div>`).join("")}</div>`;
 }
 
 function drawTeam(d) {
@@ -134,6 +142,7 @@ function drawTeam(d) {
           <div data-tip="Minutes-weighted Box Plus/Minus of the roster">Team BPM<b>${t.team_bpm?.toFixed(2) ?? "–"}</b></div>
           <div data-tip="Share of the team's plays used by its #1 option">Top option<b>${pct0(t.top_usage)}</b></div>
           <div data-tip="Players with 8%+ of team minutes (about 20 a game)">Rotation<b>${t.n_rotation}</b></div>
+          <div data-tip="${esc(TIP)}">Arch rank<b>${archAgg(t)} <span class="muted small">${archAggRank(t)}</span></b></div>
         </div>
         <h3>Minutes by archetype</h3>
         ${stackBar(t.mix_minutes, { tall: true, title: "Minutes" })}
@@ -192,6 +201,7 @@ function compareHTML(t, m) {
         ${kv("Team BPM", t.team_bpm?.toFixed(2) ?? "–", m.team_bpm?.toFixed(2) ?? "–")}
         ${kv("Top option's plays", pct0(t.top_usage), pct0(m.top_usage))}
         ${kv("Rotation players", t.n_rotation, m.n_rotation)}
+        ${kv("Arch rank", `${archAgg(t)} <span class="muted small">${archAggRank(t)}</span>`, `${archAgg(m)} <span class="muted small">${archAggRank(m)}</span>`)}
         ${kv("Outcome", t.champion ? "Champion" : t.contender ? "Contender" : "–", m.champion ? "Champion" : m.contender ? "Contender" : "–")}
       </div>
       <div class="rosters" style="margin-top:16px">
@@ -202,20 +212,31 @@ function compareHTML(t, m) {
 }
 
 function drawLeague(L) {
+  const teams = S.lsort === "arch"
+    ? [...L.teams].sort((a, b) => (b.arch_agg ?? -1) - (a.arch_agg ?? -1))
+    : L.teams;  // API order: best win %
   const cell = (b) => `<span><b>${esc(b.code)}</b> ${fullSeason(b.season)} ${b.champion ? "🏆" : ""}
     <span class="muted small">${b.wins !== null ? `${b.wins}–${b.losses}` : ""}</span></span>
     <span class="rk">similarity ${simText(b.similarity)}</span>`;
   $("#tLeague").innerHTML = `<div class="table-wrap"><table class="data league">
-    <thead><tr><th class="l">Team</th><th>Record</th><th class="l" style="width:28%">Minutes by archetype</th>
+    <thead><tr><th class="l">Team</th>
+      <th class="sortable${S.lsort === "record" ? " sorted" : ""}" data-lsort="record" data-tip="Sort by win %">Record</th>
+      <th class="sortable${S.lsort === "arch" ? " sorted" : ""}" data-lsort="arch" data-tip="${esc(TIP)}. Click to sort">Arch rank</th>
+      <th class="l" style="width:28%">Minutes by archetype</th>
       <th class="l" data-tip="Closest team from an earlier season (any team)">Closest earlier team</th>
       <th class="l" data-tip="Closest earlier champion">Closest earlier champion</th></tr></thead>
-    <tbody>${L.teams.map((t) => `<tr data-team="${t.code}" class="${t.code === S.team ? "sel" : ""}">
+    <tbody>${teams.map((t) => `<tr data-team="${t.code}" class="${t.code === S.team ? "sel" : ""}">
       <td class="l"><b>${esc(t.name)}</b> ${t.champion ? `<span class="badge champ">🏆</span>` : ""}</td>
       <td>${record(t)}</td>
+      <td>${archAgg(t)}<span class="rk${t.arch_agg_rank && t.arch_agg_rank <= 3 ? " top" : ""}">${archAggRank(t)}</span></td>
       <td class="l">${stackBar(t.mix_minutes, { title: `${t.code} minutes` })}</td>
       <td class="l">${cell(t.best)}</td>
       <td class="l">${cell(t.best_champion)}</td></tr>`).join("")}</tbody></table></div>
     ${archLegend()}`;
+  $("#tLeague thead").onclick = (e) => {
+    const th = e.target.closest("th[data-lsort]"); if (!th) return;
+    S.lsort = th.dataset.lsort; syncHash(); drawLeague(LEAGUE);
+  };
   $("#tLeague tbody").onclick = (e) => {
     const tr = e.target.closest("tr[data-team]"); if (!tr) return;
     S.team = tr.dataset.team; S.cmp = 0; $("#tTeam").value = S.team; loadTeam();

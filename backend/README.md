@@ -52,6 +52,9 @@ Which past team-seasons a team most resembles.
 - **Match against** earlier seasons (default), any season, contenders (60%+ or champion) or champions, optionally other franchises only.
 - **Side-by-side view:** minutes and plays per archetype, record, team BPM, #1 option's share of plays, rotation size and both rosters.
 - **League table:** every team in the season with its closest earlier team and its closest earlier champion.
+- **Arch rank (team):** the minutes-weighted average of the players' Arch rank (500+ minute players, vs their
+  archetype that season), with the team's rank among that season's teams. Shown in the team card, the side-by-side
+  view and the league table, which can be sorted by it (click the column header).
 
 ### Presentation: `#/present/<analysis>`
 The notebooks' charts in talk order, as before (sidebar chapters, ← / → between analyses, Season/Team pickers when an
