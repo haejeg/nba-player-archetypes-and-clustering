@@ -18,7 +18,8 @@ python backend/build.py --all-seasons             # optional: pre-build the note
 ```
 
 The server fits the archetype model at startup (about 2 seconds). It then prints how closely the labels match the
-notebook's saved `player_archetypes.csv` (currently 100%).
+notebook's saved `player_archetypes.csv`. That is currently low (~19%): the site uses K = 8 and the notebook still uses
+K = 7. Set `K = 8` in the notebook and re-run it to bring them back in line.
 
 ## The three sections
 
@@ -26,7 +27,9 @@ notebook's saved `player_archetypes.csv` (currently 100%).
 Every player-season with 500+ minutes since 2013-14, labelled with its archetype from
 `notebooks/archetypes/kmeans_across_seasons.ipynb`.
 
-- **Filter** by season (or all seasons), team, archetype and name, or show only consensus anomalies from the anomaly pipeline.
+- **Filter** by season (or all seasons), team, archetype and name, or show only anomalies: player-seasons with an
+  **Unusual** score of 93+ (`ANOMALY_UNUSUAL` in `model.py`). This replaced the consensus flag from
+  `notebooks/anomly-detection`, which now only feeds the Presentation page's Anomalies chapter.
 - **Every stat shows its rank among the same archetype** (`#3/50`), either within that season or across all seasons.
   This covers minutes, games, per-game box score, FG%, 3P% (50+ attempts), FT% (25+), TS%, USG%, PER, BPM and Win Shares.
 - **Unusual (0–100)** is how far the player sits from the centre of their archetype, as a percentile of all that
@@ -65,18 +68,19 @@ JSON responses are gzip-compressed.
 
 ## How the archetype model works (`model.py`)
 
-It uses the same steps and parameters as `kmeans_across_seasons.ipynb`, so the cluster ids match:
+It uses the same steps and parameters as `kmeans_across_seasons.ipynb` except K (8 here, 7 in the notebook):
 37 style features → play-by-play totals per 36 → standardize **within each season** (era adjustment) → PCA (80% variance,
-7 components) → K-Means (k = 7, `random_state=42`, `n_init=20`). If you change the notebook's features, `K` or
+7 components) → K-Means (k = 8, `random_state=42`, `n_init=20`). If you change the notebook's features, `K` or
 `START_SEASON`, change the constants at the top of `model.py` to match.
 
-The notebook leaves clusters unnamed (`C0`–`C6`), so the model **names them from each cluster's average stats**. It
-takes the clearest match first: highest usage + points + assists → *Primary Creator*; most rebounds with fewest threes
-→ *Rim-Running Big*; rebounds + usage → *Scoring Big*; assists → *Playmaker*; points + usage → *Secondary Scorer*; threes
-over rebounds → *3-and-D Wing*; the rest → *Two-Way Forward*. Names follow the stats, not the cluster numbers, so a
+The notebook leaves clusters unnamed (`C0`–`C7`), so the model **names them from each cluster's average stats**. It
+takes the clearest match first: highest usage + points + assists → *Primary Creators*; most rebounds with fewest threes
+→ *Rim-running centers*; rebounds + usage → *Hub bigs*; the next most rebounds → *Stretch/role bigs*; assists →
+*Pass-first guards*; points + usage → *Secondary Creators*; 3PAr over rebounds → *Floor spacers*; the rest (steals, low
+usage) → *Defensive wings*. Names follow the stats, not the cluster numbers, so a
 re-run that renumbers clusters keeps the right names. Edit `ARCHETYPES` in `model.py` to rename them or change the descriptions.
 
-Archetype colours use a colour-blind-checked 7-colour categorical palette (separate light and dark steps), assigned in
+Archetype colours use a colour-blind-checked 8-colour categorical palette (separate light and dark steps), assigned in
 a fixed order so each archetype always keeps its colour.
 
 ## Presentation page: how notebooks are built

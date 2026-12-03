@@ -30,12 +30,11 @@ from sklearn.metrics import pairwise_distances
 from config import REPO, TEAM_ALIASES, TEAM_NAMES
 
 DATA = REPO / "data/processed/multi-season"
-ANOMALIES_CSV = REPO / "data/processed/anomalies/anomalies_all_seasons.csv"
 
 # ---------- must match the notebook ------------------------------------------
 
 START_SEASON = "13-14"
-K = 7
+K = 8  # the notebook still uses K = 7: change it there too for its saved labels to match
 ROTATION = 0.08  # rotation player = 8%+ of team minutes
 SEED = 42
 
@@ -63,20 +62,22 @@ CHAMPIONS = {
 
 # Fixed order = colour slot on the page, so an archetype keeps its colour whatever its cluster id.
 ARCHETYPES = [
-    ("creator", "Primary Creator",
+    ("creator", "Primary Creators",
      "High-usage stars who score and set up others. The offense runs through them."),
-    ("scorer", "Secondary Scorer",
-     "Volume shot-makers, many from three, who score without running the offense."),
-    ("playmaker", "Playmaker",
-     "Pass-first guards and connectors: high assist rate, moderate usage."),
-    ("shooter", "3-and-D Wing",
-     "Low-usage floor spacers. Most of their shots are threes and their job is to defend."),
-    ("forward", "Two-Way Forward",
-     "Low-usage, versatile forwards who rebound, defend and cut, with some spacing."),
-    ("bigscorer", "Scoring Big",
-     "Bigs who score inside at volume and rebound; some also stretch the floor."),
-    ("rimbig", "Rim-Running Big",
+    ("scorer", "Secondary Creators",
+     "Volume shot-makers, many from three, who create their own shot without running the offense."),
+    ("playmaker", "Pass-first guards",
+     "Connectors with a high assist rate on moderate usage, who move the ball and defend."),
+    ("shooter", "Floor spacers",
+     "Low-usage spacers. Most of their shots are threes."),
+    ("forward", "Defensive wings",
+     "Low-usage wings and forwards who defend, get steals and rebound, with some spacing."),
+    ("bigscorer", "Hub bigs",
+     "High-usage bigs the offense runs through: they score inside, rebound and pass."),
+    ("rimbig", "Rim-running centers",
      "Traditional centres: rim finishes, offensive boards, blocks, almost no threes."),
+    ("stretchbig", "Stretch/role bigs",
+     "Lower-usage bigs who rebound and protect the rim, and take some threes."),
 ]
 ARCH_NAME = {k: n for k, n, _ in ARCHETYPES}
 
@@ -84,17 +85,18 @@ ARCH_NAME = {k: n for k, n, _ in ARCHETYPES}
 def name_clusters(c: pd.DataFrame) -> dict[int, str]:
     """Map cluster id -> archetype key from cluster-average raw stats, taking the clearest match first.
 
-    `c` is indexed by cluster with columns usg, pts, ast, trb, tpa, tpar.
+    `c` is indexed by cluster with columns usg, pts, ast, trb, tpa, tpar, stl.
     """
     z = (c - c.mean()) / c.std(ddof=0).replace(0, 1)
     rules = [  # (key, score) - each picks the best remaining cluster
         ("creator", z.usg + z.pts + z.ast),
         ("rimbig", z.trb - z.tpar - z.usg),
         ("bigscorer", z.trb + z.usg),
+        ("stretchbig", z.trb),
         ("playmaker", z.ast),
         ("scorer", z.pts + z.usg),
-        ("shooter", z.tpa - z.trb),
-        ("forward", -z.usg),
+        ("shooter", z.tpar - z.trb),
+        ("forward", z.stl - z.usg),
     ]
     left, out = set(c.index), {}
     for key, score in rules:
@@ -103,7 +105,7 @@ def name_clusters(c: pd.DataFrame) -> dict[int, str]:
         best = score.loc[sorted(left)].idxmax()
         out[int(best)] = key
         left.discard(best)
-    for cl in sorted(left):  # only if K > 7
+    for cl in sorted(left):  # only if K > 8
         out[int(cl)] = f"cluster{cl}"
         ARCH_NAME.setdefault(f"cluster{cl}", f"Cluster {cl}")
     return out
@@ -133,6 +135,8 @@ STATS = [
     ("ws", "advanced_WS", "Win Shares", "1", "high"),
 ]
 STAT_KEYS = [s[0] for s in STATS]
+STAT_LABEL = {s[0]: s[2] for s in STATS}
+ANOMALY_UNUSUAL = 93  # anomaly = Unusual score (distance from own archetype centre, percentile) at or above this
 MIN_3PA, MIN_FTA = 50, 25  # season attempts needed before 3P% / FT% are ranked (1-for-1 isn't 100%)
 STANDOUTS = 4  # starred stats in the player drawer: biggest |z| vs same-season archetype peers
 
@@ -182,6 +186,7 @@ class Model:
         cent = pd.DataFrame({
             "usg": df["advanced_USG%"], "pts": df["per-100-possessions_PTS"], "ast": df["per-100-possessions_AST"],
             "trb": df["per-100-possessions_TRB"], "tpa": df["per-100-possessions_3PA"], "tpar": df["advanced_3PAr"],
+            "stl": df["per-100-possessions_STL"],
         }).groupby(df["cluster"]).mean()
         self.cluster_key = name_clusters(cent)
         base = [k for k, _, _ in ARCHETYPES]
@@ -249,16 +254,12 @@ class Model:
                         .groupby(["player_id", "Season"])["Team"].agg(list))
         df["teams"] = [teams_of.get((p, s), [t]) for p, s, t in zip(df["player_id"], df["Season"], df["advanced_Team"])]
 
-        # anomaly pipeline's consensus flag (notebooks/anomly-detection), if it has been run
-        df["anomaly"] = False
-        df["anomaly_why"] = None
-        if ANOMALIES_CSV.exists():
-            a = pd.read_csv(ANOMALIES_CSV, usecols=["Season", "player_id", "consensus", "why_unusual"])
-            a = a[a["consensus"]].drop_duplicates(["Season", "player_id"]).set_index(["player_id", "Season"])
-            idx = pd.MultiIndex.from_arrays([df["player_id"], df["Season"]])
-            hit = idx.isin(a.index)
-            df.loc[hit, "anomaly"] = True
-            df.loc[hit, "anomaly_why"] = a.loc[idx[hit], "why_unusual"].values
+        # anomaly = far from the centre of their own archetype (Unusual score), not the notebooks' anomaly pipeline;
+        # "why" = the starred standout stats as z-scores vs same-season archetype peers
+        df["anomaly"] = df["unusual"] >= ANOMALY_UNUSUAL
+        z = self.z_season.drop(columns="g").to_numpy()
+        df["anomaly_why"] = ["; ".join(f"{STAT_LABEL[cols[j]]} ({z[i, j]:+.1f})" for j in top[i] if not np.isnan(z[i, j]))
+                             if a else None for i, a in enumerate(df["anomaly"])]
 
         self.df, self.S, self.P = df, S, P
         self.row_of = {(p, s): i for i, (p, s) in enumerate(zip(df["player_id"], df["Season"]))}
@@ -327,7 +328,7 @@ class Model:
         resemblance = sorted(({"arch": self.key_of_col[c], "share": _num(self.resemblance[i, c], 3)}
                               for c in range(K)), key=lambda x: -x["share"])
         return {
-            **self._row(i), "anomaly_why": r["anomaly_why"], "stats": stats,
+            **self._row(i), "anomaly_why": r["anomaly_why"] if isinstance(r["anomaly_why"], str) else None, "stats": stats,
             "standouts": r["standouts"], "comps": comps, "career": career,
             "resemblance": resemblance,
             "peers_season": int(((df["arch"] == arch) & (df["Season"] == season)).sum()),

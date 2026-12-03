@@ -78,8 +78,8 @@ export async function render(el, { q }) {
       <div class="field">Anomalies
         <div class="seg" id="pAnom">
           <button data-v="" class="${!S.anom ? "on" : ""}">All players</button>
-          <button data-v="1" class="${S.anom === "1" ? "on" : ""}" title="Flagged as a consensus anomaly by the anomaly-detection pipeline">Anomalies</button>
-          <button data-v="pos" class="${S.anom === "pos" ? "on" : ""}" title="Consensus anomalies above their archetype's same-season median in every ★ standout stat (TOV/G may be either side)">Positive</button>
+          <button data-v="1" class="${S.anom === "1" ? "on" : ""}" title="Unusual score 93+: among the 7% of their archetype furthest from its centre">Anomalies</button>
+          <button data-v="pos" class="${S.anom === "pos" ? "on" : ""}" title="Anomalies (Unusual 93+) above their archetype's same-season median in every ★ standout stat (TOV/G may be either side)">Positive</button>
         </div>
       </div>
     </div>
@@ -181,7 +181,7 @@ function draw() {
       return `<td>${fmtStat(r.v[i], stat(k).fmt)}${rk ? `<span class="rk${rk <= 3 ? " top" : ""}">#${rk}/${n}</span>` : `<span class="rk">&nbsp;</span>`}</td>`;
     }).join("");
     return `<tr data-p="${r.pid}:${r.season}" class="${sel}">
-      <td class="l"><span class="player">${esc(r.player)}</span>${r.anomaly ? ` <span class="badge anom" data-tip="Consensus anomaly in the anomaly-detection pipeline">anomaly</span>` : ""}
+      <td class="l"><span class="player">${esc(r.player)}</span>${r.anomaly ? ` <span class="badge anom" data-tip="Unusual score 93+: far from the centre of their archetype">anomaly</span>` : ""}
         <span class="sub">${esc(r.teams.join(" / "))} · ${esc(r.pos)} · ${r.age ?? ""}</span></td>
       ${S.season === "all" ? `<td class="l">${fullSeason(r.season)}</td>` : ""}
       <td class="l">${archPill(r.arch)}</td>${cells}
@@ -299,7 +299,7 @@ function drawPlayer(d, scope) {
       <h2>${esc(d.player)}</h2>
       <div class="line">${fullSeason(d.season)} · ${esc(d.teams.join(" / "))} · ${esc(d.pos)} · age ${d.age ?? "–"}</div>
       <div class="p-tags">${archPill(d.arch, "lg")}
-        ${d.anomaly ? `<span class="badge anom" data-tip="${esc("Consensus anomaly. Most unusual traits: " + (d.anomaly_why || ""))}">League-wide anomaly</span>` : ""}
+        ${d.anomaly ? `<span class="badge anom" data-tip="${esc("Unusual score 93+ for their archetype. Standout stats vs archetype peers (z): " + (d.anomaly_why || ""))}">Archetype anomaly</span>` : ""}
         ${hybrid ? `<span class="badge warn" data-tip="Almost as close to ${esc(archName(d.second))} as to ${esc(aname)}">Hybrid: ${esc(archName(d.second))}</span>` : ""}
       </div>
     </div>

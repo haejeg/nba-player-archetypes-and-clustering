@@ -1,5 +1,5 @@
 /* NBA Player Archetypes: one stylesheet for all three sections.
-   Archetype colours are the validated 7-slot categorical palette, in fixed order (slot = archetype). */
+   Archetype colours are the validated 8-slot categorical palette, in fixed order (slot = archetype). */
 
 :root {
   color-scheme: light;
@@ -8,7 +8,7 @@
   --accent: #c8102e; --accent-bg: #fbe8eb;
   --ok-bg: #e6f4ea; --ok-text: #1e6b34; --warn-bg: #fff4e0; --warn-text: #8a5300;
   --err-bg: #fdecec; --err-text: #9b1c1c; --gold: #9a6b00; --gold-bg: #fff3d1;
-  --a1: #257de0; --a2: #f47230; --a3: #00b894; --a4: #f2a600; --a5: #ee7fac; --a6: #008a17; --a7: #6a4ce2;
+  --a1: #257de0; --a2: #f47230; --a3: #00b894; --a4: #f2a600; --a5: #ee7fac; --a6: #008a17; --a7: #6a4ce2; --a8: #ec4647;
   --a-low: #c9c9c4;
   --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
   --radius: 12px;
@@ -21,7 +21,7 @@
     --accent: #ff4d5e; --accent-bg: #3a1a20;
     --ok-bg: #16301f; --ok-text: #7fd49a; --warn-bg: #3a2c10; --warn-text: #f5c26b;
     --err-bg: #3a1717; --err-text: #f39a9a; --gold: #f5c26b; --gold-bg: #3a2c10;
-    --a1: #338ced; --a2: #e76624; --a3: #00a888; --a4: #d28e05; --a5: #e24d8b; --a6: #0aac23; --a7: #9887ef;
+    --a1: #338ced; --a2: #e76624; --a3: #00a888; --a4: #d28e05; --a5: #e24d8b; --a6: #0aac23; --a7: #9887ef; --a8: #eb6263;
     --a-low: #4a4a52;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
   }
@@ -33,7 +33,7 @@
   --accent: #ff4d5e; --accent-bg: #3a1a20;
   --ok-bg: #16301f; --ok-text: #7fd49a; --warn-bg: #3a2c10; --warn-text: #f5c26b;
   --err-bg: #3a1717; --err-text: #f39a9a; --gold: #f5c26b; --gold-bg: #3a2c10;
-  --a1: #338ced; --a2: #e76624; --a3: #00a888; --a4: #d28e05; --a5: #e24d8b; --a6: #0aac23; --a7: #9887ef;
+  --a1: #338ced; --a2: #e76624; --a3: #00a888; --a4: #d28e05; --a5: #e24d8b; --a6: #0aac23; --a7: #9887ef; --a8: #eb6263;
   --a-low: #4a4a52;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
 }
@@ -56,7 +56,7 @@ button, input, select { font: inherit; color: inherit; }
           backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .brand-mark { width: 22px; height: 22px; border-radius: 50%; background:
-  conic-gradient(var(--a1) 0 14%, var(--a2) 0 28%, var(--a3) 0 43%, var(--a4) 0 57%, var(--a5) 0 71%, var(--a6) 0 86%, var(--a7) 0); }
+  conic-gradient(var(--a1) 0 12.5%, var(--a2) 0 25%, var(--a3) 0 37.5%, var(--a4) 0 50%, var(--a5) 0 62.5%, var(--a6) 0 75%, var(--a7) 0 87.5%, var(--a8) 0); }
 .tabs { display: flex; gap: 4px; height: 100%; }
 .tabs a { display: flex; align-items: center; padding: 0 14px; text-decoration: none; color: var(--muted);
           font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }

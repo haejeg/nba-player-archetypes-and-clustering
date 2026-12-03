@@ -42,7 +42,7 @@ export async function render(el, { q }) {
     <div class="page-head"><div>
       <h1>Teams</h1>
       <p>Which past team does a team remind you of most? Each team-season is described by how its minutes and plays
-        are split across the seven archetypes (roster mix) and by the average style of the players on the floor
+        are split across the eight archetypes (roster mix) and by the average style of the players on the floor
         (playing style). The closest teams are listed with a similarity percentile: 99 means the two teams are more
         alike than 99% of all team pairs since 2013-14.</p>
     </div></div>
