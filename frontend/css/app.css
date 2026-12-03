@@ -5,7 +5,7 @@
   color-scheme: light;
   --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f1f1ee; --text: #1b1b1f; --muted: #66666e;
   --faint: #9a9aa2; --border: #e3e3df; --grid: #ececea;
-  --accent: #c8102e; --accent-bg: #fbe8eb;
+  --accent: #c8102e; --accent-bg: #fbe8eb; --rank: #1b64be;
   --ok-bg: #e6f4ea; --ok-text: #1e6b34; --warn-bg: #fff4e0; --warn-text: #8a5300;
   --err-bg: #fdecec; --err-text: #9b1c1c; --gold: #9a6b00; --gold-bg: #fff3d1;
   --a1: #257de0; --a2: #f47230; --a3: #00b894; --a4: #f2a600; --a5: #ee7fac; --a6: #008a17; --a7: #6a4ce2; --a8: #ec4647;
@@ -18,7 +18,7 @@
     color-scheme: dark;
     --bg: #121214; --surface: #1b1b1f; --surface-2: #232328; --text: #ececef; --muted: #a0a0aa;
     --faint: #6e6e78; --border: #2e2e35; --grid: #26262c;
-    --accent: #ff4d5e; --accent-bg: #3a1a20;
+    --accent: #ff4d5e; --accent-bg: #3a1a20; --rank: #519ced;
     --ok-bg: #16301f; --ok-text: #7fd49a; --warn-bg: #3a2c10; --warn-text: #f5c26b;
     --err-bg: #3a1717; --err-text: #f39a9a; --gold: #f5c26b; --gold-bg: #3a2c10;
     --a1: #338ced; --a2: #e76624; --a3: #00a888; --a4: #d28e05; --a5: #e24d8b; --a6: #0aac23; --a7: #9887ef; --a8: #eb6263;
@@ -30,7 +30,7 @@
   color-scheme: dark;
   --bg: #121214; --surface: #1b1b1f; --surface-2: #232328; --text: #ececef; --muted: #a0a0aa;
   --faint: #6e6e78; --border: #2e2e35; --grid: #26262c;
-  --accent: #ff4d5e; --accent-bg: #3a1a20;
+  --accent: #ff4d5e; --accent-bg: #3a1a20; --rank: #519ced;
   --ok-bg: #16301f; --ok-text: #7fd49a; --warn-bg: #3a2c10; --warn-text: #f5c26b;
   --err-bg: #3a1717; --err-text: #f39a9a; --gold: #f5c26b; --gold-bg: #3a2c10;
   --a1: #338ced; --a2: #e76624; --a3: #00a888; --a4: #d28e05; --a5: #e24d8b; --a6: #0aac23; --a7: #9887ef; --a8: #eb6263;
@@ -149,6 +149,7 @@ td .sub { display: block; font-size: .74rem; color: var(--muted); font-weight: 4
 .unusual-cell { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
 .mini-meter { width: 48px; height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; }
 .mini-meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.mini-meter.rank i, .meter.rank i { background: var(--rank); }  /* Arch rank (how good), vs Unusual in accent red */
 .more { display: flex; justify-content: center; gap: 12px; align-items: center; padding: 14px; color: var(--muted); font-size: .85rem; }
 .table-note { color: var(--muted); font-size: .8rem; margin: 8px 2px 0; }
 
