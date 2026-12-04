@@ -1,0 +1,63 @@
+{
+  "version": 4,
+  "id": "kmeans",
+  "chapter": "2 \u00b7 Archetypes",
+  "title": "K-Means",
+  "notebook": "notebooks/archetypes/kmeans.ipynb",
+  "scope": "season",
+  "season": "13-14",
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "items": [
+        {
+          "type": "img",
+          "src": "/build/13-14/_league/kmeans/img/01.png",
+          "caption": "K-means Elbow Plot",
+          "cell": 6
+        },
+        {
+          "type": "img",
+          "src": "/build/13-14/_league/kmeans/img/02.png",
+          "caption": "K-means Player Clusters (k = \u2026)",
+          "cell": 7
+        },
+        {
+          "type": "img",
+          "src": "/build/13-14/_league/kmeans/img/03.png",
+          "caption": "NBA Player Archetype Profiles",
+          "cell": 8
+        },
+        {
+          "type": "img",
+          "src": "/build/13-14/_league/kmeans/img/04.png",
+          "caption": "K-means Stability Across Seeds (k = \u2026)",
+          "cell": 9
+        },
+        {
+          "type": "img",
+          "src": "/build/13-14/_league/kmeans/img/05.png",
+          "caption": "K-means Cluster Centroid Distances",
+          "cell": 11
+        },
+        {
+          "type": "img",
+          "src": "/build/13-14/_league/kmeans/img/06.png",
+          "caption": "",
+          "cell": 13
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "cell": 11,
+      "error": "ValueError: underlying array is read-only"
+    }
+  ],
+  "built_at": "2026-12-01 13:32:51",
+  "seconds": 4.2,
+  "deps_mtime": 1796157167.2070742
+}

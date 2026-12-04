@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="1600" height="900" fill="#f6f6f4"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b1b1f"/></marker></defs>
+<text x="40" y="100" font-size="40" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="40" dy="0">Unusual, Hybrid and Resemblance are all distances</tspan></text>
+<text x="40" y="145" font-size="24" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="40" dy="0">Each player is a point in the PCA style space; each archetype has a centre (shown in 2-D).</tspan></text>
+<rect x="40" y="190" width="860" height="660" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<circle cx="282" cy="551" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="284" cy="501" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="235" cy="507" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="378" cy="545" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="373" cy="535" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="328" cy="531" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="183" cy="571" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="335" cy="550" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="182" cy="415" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="238" cy="492" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="321" cy="517" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="336" cy="481" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="322" cy="544" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="254" cy="623" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="339" cy="592" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="257" cy="476" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="276" cy="514" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="344" cy="535" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="269" cy="463" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="264" cy="593" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="243" cy="535" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="330" cy="431" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="303" cy="598" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="159" cy="501" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="293" cy="471" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="335" cy="516" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="197" cy="570" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="347" cy="577" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="401" cy="542" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="308" cy="442" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="343" cy="483" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="268" cy="444" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="232" cy="488" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="390" cy="398" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="198" cy="534" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="401" cy="555" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="167" cy="369" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="325" cy="476" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="222" cy="579" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="377" cy="529" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="317" cy="546" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="412" cy="557" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="336" cy="553" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="190" cy="597" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="367" cy="552" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="162" cy="482" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="359" cy="411" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="287" cy="581" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="208" cy="617" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="339" cy="511" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="323" cy="559" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="308" cy="589" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="254" cy="495" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="373" cy="522" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="238" cy="577" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="403" cy="493" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="203" cy="512" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="290" cy="502" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="398" cy="458" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="388" cy="444" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="245" cy="558" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="379" cy="572" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="324" cy="529" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="311" cy="555" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="288" cy="537" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="340" cy="520" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="353" cy="554" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="441" cy="539" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="270" cy="498" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="299" cy="575" r="7" fill="#257de0" opacity="0.28"/>
+<circle cx="666" cy="443" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="819" cy="266" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="611" cy="435" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="718" cy="434" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="660" cy="459" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="710" cy="389" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="860" cy="441" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="651" cy="414" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="674" cy="416" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="499" cy="391" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="761" cy="350" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="685" cy="477" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="750" cy="509" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="571" cy="399" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="666" cy="457" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="766" cy="259" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="766" cy="333" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="738" cy="330" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="702" cy="492" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="680" cy="431" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="746" cy="428" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="684" cy="512" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="763" cy="402" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="754" cy="404" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="699" cy="462" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="706" cy="458" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="583" cy="329" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="733" cy="362" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="618" cy="332" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="779" cy="465" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="793" cy="364" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="690" cy="352" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="744" cy="515" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="628" cy="514" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="759" cy="409" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="552" cy="504" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="683" cy="384" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="718" cy="445" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="795" cy="359" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="770" cy="509" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="792" cy="409" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="638" cy="481" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="698" cy="427" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="790" cy="404" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="529" cy="397" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="560" cy="469" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="712" cy="383" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="689" cy="470" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="696" cy="500" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="686" cy="482" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="794" cy="517" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="643" cy="473" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="559" cy="355" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="553" cy="484" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="604" cy="419" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="677" cy="418" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="649" cy="434" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="815" cy="423" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="727" cy="480" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="676" cy="344" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="651" cy="484" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="575" cy="384" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="761" cy="468" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="691" cy="468" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="702" cy="349" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="581" cy="382" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="755" cy="386" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="627" cy="374" r="7" fill="#008a17" opacity="0.28"/>
+<circle cx="583" cy="413" r="7" fill="#008a17" opacity="0.28"/>
+<line x1="440" y1="650" x2="300" y2="520" stroke="#1b1b1f" stroke-width="4"/>
+<line x1="440" y1="650" x2="690" y2="420" stroke="#1b1b1f" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M280 500L320 540M320 500L280 540" stroke="#257de0" stroke-width="8" stroke-linecap="round"/>
+<text x="150" y="465" font-size="24" fill="#257de0" font-weight="700" text-anchor="start"><tspan x="150" dy="0">Primary Creator centre</tspan></text>
+<path d="M670 400L710 440M710 400L670 440" stroke="#008a17" stroke-width="8" stroke-linecap="round"/>
+<text x="600" y="365" font-size="24" fill="#008a17" font-weight="700" text-anchor="start"><tspan x="600" dy="0">Scoring Big centre</tspan></text>
+<circle cx="440" cy="650" r="16" fill="#c8102e" stroke="#fff" stroke-width="4"/>
+<text x="466" y="700" font-size="24" fill="#c8102e" font-weight="700" text-anchor="start"><tspan x="466" dy="0">a player-season</tspan></text>
+<rect x="322.0" y="555.0" width="52" height="40" rx="8" fill="#ffffff"/>
+<text x="348.0" y="587.0" font-size="30" fill="#1b1b1f" font-weight="700" text-anchor="middle"><tspan x="348.0" dy="0">d₁</tspan></text>
+<rect x="567.0" y="513.0" width="52" height="40" rx="8" fill="#ffffff"/>
+<text x="593.0" y="545.0" font-size="30" fill="#1b1b1f" font-weight="700" text-anchor="middle"><tspan x="593.0" dy="0">d₂</tspan></text>
+<text x="70" y="830" font-size="20" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="70" dy="0">d₁ = distance to own archetype · d₂ = distance to the next-closest one</tspan></text>
+<rect x="950" y="220" width="8" height="180" rx="4" fill="#c8102e"/>
+<text x="985" y="258" font-size="32" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="985" dy="0">Unusual  (0–100)</tspan></text>
+<text x="985" y="308" font-size="23" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="985" dy="0">Percentile of d₁ among every player in</tspan><tspan x="985" dy="33">the same archetype (all seasons).</tspan><tspan x="985" dy="33">0 = textbook example · 100 = most atypical.</tspan></text>
+<rect x="950" y="435" width="8" height="180" rx="4" fill="#8a5300"/>
+<text x="985" y="473" font-size="32" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="985" dy="0">Hybrid  flag</tspan></text>
+<text x="985" y="523" font-size="23" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="985" dy="0">Shown when d₁ ÷ d₂ ≥ 0.9: the player is</tspan><tspan x="985" dy="33">almost as close to a second archetype</tspan><tspan x="985" dy="33">(e.g. “Hybrid: Scoring Big”).</tspan></text>
+<rect x="950" y="650" width="8" height="180" rx="4" fill="#257de0"/>
+<text x="985" y="688" font-size="32" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="985" dy="0">Resemblance  bar</tspan></text>
+<text x="985" y="738" font-size="23" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="985" dy="0">1 ÷ distance to each of the 7 centres,</tspan><tspan x="985" dy="33">scaled to add up to 100%.</tspan><tspan x="985" dy="33">Shows the whole mix, not just the top one.</tspan></text>
+</svg>

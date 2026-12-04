@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="1600" height="900" fill="#f6f6f4"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b1b1f"/></marker></defs>
+<text x="40" y="100" font-size="40" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="40" dy="0">How to read a row on the Players page</tspan></text>
+<text x="40" y="145" font-size="26" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="40" dy="0">Real example from the site: Nikola Jokić, 2023–24</tspan></text>
+<text x="80" y="205" font-size="20" fill="#66666e" font-weight="700" text-anchor="start"><tspan x="80" dy="0">PLAYER</tspan></text>
+<text x="470" y="205" font-size="20" fill="#66666e" font-weight="700" text-anchor="start"><tspan x="470" dy="0">ARCHETYPE</tspan></text>
+<text x="860" y="205" font-size="20" fill="#66666e" font-weight="700" text-anchor="start"><tspan x="860" dy="0">REB / GAME</tspan></text>
+<text x="1080" y="205" font-size="20" fill="#66666e" font-weight="700" text-anchor="start"><tspan x="1080" dy="0">BPM</tspan></text>
+<text x="1290" y="205" font-size="20" fill="#66666e" font-weight="700" text-anchor="start"><tspan x="1290" dy="0">UNUSUAL</tspan></text>
+<rect x="40" y="250" width="1520" height="140" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<text x="80" y="312" font-size="34" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="80" dy="0">Nikola Jokić</tspan></text>
+<text x="80" y="352" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="80" dy="0">2023–24 · DEN</tspan></text>
+<rect x="470" y="296" width="250" height="48" rx="24" fill="#257de0" opacity="0.14"/>
+<circle cx="496" cy="320" r="9" fill="#257de0"/>
+<text x="516" y="329" font-size="24" fill="#1b1b1f" font-weight="600" text-anchor="start"><tspan x="516" dy="0">Primary Creator</tspan></text>
+<text x="860" y="316" font-size="34" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="860" dy="0">12.4</tspan></text>
+<text x="860" y="354" font-size="24" fill="#257de0" font-weight="700" text-anchor="start"><tspan x="860" dy="0">#1/43</tspan></text>
+<text x="1080" y="316" font-size="34" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="1080" dy="0">13.1</tspan></text>
+<text x="1080" y="354" font-size="24" fill="#257de0" font-weight="700" text-anchor="start"><tspan x="1080" dy="0">#1/43</tspan></text>
+<text x="1290" y="316" font-size="34" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="1290" dy="0">83</tspan></text>
+<rect x="1290" y="338" width="220" height="14" rx="7" fill="#e3e3df"/>
+<rect x="1290" y="338" width="183" height="14" rx="7" fill="#c8102e"/>
+<circle cx="595" cy="250" r="22" fill="#c8102e"/><text x="595" y="259" font-size="26" fill="#fff" font-weight="700" text-anchor="middle"><tspan x="595" dy="0">1</tspan></text>
+<circle cx="930" cy="250" r="22" fill="#c8102e"/><text x="930" y="259" font-size="26" fill="#fff" font-weight="700" text-anchor="middle"><tspan x="930" dy="0">2</tspan></text>
+<circle cx="1400" cy="250" r="22" fill="#c8102e"/><text x="1400" y="259" font-size="26" fill="#fff" font-weight="700" text-anchor="middle"><tspan x="1400" dy="0">3</tspan></text>
+<rect x="40" y="520" width="480" height="300" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<circle cx="90" cy="576" r="22" fill="#c8102e"/><text x="90" y="585" font-size="26" fill="#fff" font-weight="700" text-anchor="middle"><tspan x="90" dy="0">1</tspan></text>
+<text x="130" y="585" font-size="26" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="130" dy="0">Archetype</tspan></text>
+<text x="76" y="650" font-size="24" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="76" dy="0">One of 7 K-Means clusters, fit on</tspan><tspan x="76" dy="35">every season at once. Clusters are</tspan><tspan x="76" dy="35">named from their average stats</tspan><tspan x="76" dy="35">(usage, points, assists, rebounds, 3s).</tspan></text>
+<path d="M595 390 L595 440 L280.0 440 L280.0 514" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-dasharray="6 6"/>
+<rect x="560" y="520" width="480" height="300" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<circle cx="610" cy="576" r="22" fill="#c8102e"/><text x="610" y="585" font-size="26" fill="#fff" font-weight="700" text-anchor="middle"><tspan x="610" dy="0">2</tspan></text>
+<text x="650" y="585" font-size="26" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="650" dy="0">#1/43 = rank in archetype</tspan></text>
+<text x="596" y="650" font-size="24" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="596" dy="0">1st of the 43 Primary Creators</tspan><tspan x="596" dy="35">that season. A toggle switches to</tspan><tspan x="596" dy="35">rank across all seasons (REB: #7/498).</tspan><tspan x="596" dy="35">Not a league-wide rank.</tspan></text>
+<path d="M930 390 L930 440 L800.0 440 L800.0 514" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-dasharray="6 6"/>
+<rect x="1080" y="520" width="480" height="300" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<circle cx="1130" cy="576" r="22" fill="#c8102e"/><text x="1130" y="585" font-size="26" fill="#fff" font-weight="700" text-anchor="middle"><tspan x="1130" dy="0">3</tspan></text>
+<text x="1170" y="585" font-size="26" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="1170" dy="0">Unusual (0–100)</tspan></text>
+<text x="1116" y="650" font-size="24" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="1116" dy="0">How far the player sits from the</tspan><tspan x="1116" dy="35">centre of their archetype, as a</tspan><tspan x="1116" dy="35">percentile. 83 = more atypical than</tspan><tspan x="1116" dy="35">83% of 498 Primary Creator seasons.</tspan></text>
+<path d="M1400 390 L1400 440 L1320.0 440 L1320.0 514" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-dasharray="6 6"/>
+<text x="40" y="870" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="40" dy="0">Click any row to open the detail drawer: percentile bars vs. archetype peers, ★ standout stats, closest comps and career path.</tspan></text>
+</svg>

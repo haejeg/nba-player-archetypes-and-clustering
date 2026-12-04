@@ -1,0 +1,40 @@
+{
+  "version": 4,
+  "id": "percentile-decision-tree",
+  "chapter": "2 \u00b7 Archetypes",
+  "title": "Decision Tree",
+  "notebook": "notebooks/archetypes/percentile-decision-tree.ipynb",
+  "scope": "season",
+  "season": "15-16",
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "items": [
+        {
+          "type": "img",
+          "src": "/build/15-16/_league/percentile-decision-tree/img/01.png",
+          "caption": "Decision Tree Confusion Matrix",
+          "cell": 7
+        },
+        {
+          "type": "img",
+          "src": "/build/15-16/_league/percentile-decision-tree/img/02.png",
+          "caption": "Percentile Decision Tree",
+          "cell": 8
+        },
+        {
+          "type": "img",
+          "src": "/build/15-16/_league/percentile-decision-tree/img/03.png",
+          "caption": "Which percentiles drive the DT archetypes",
+          "cell": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-12-01 13:32:03",
+  "seconds": 2.6,
+  "deps_mtime": 1796157055.5901003
+}

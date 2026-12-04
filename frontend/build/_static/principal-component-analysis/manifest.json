@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "id": "principal-component-analysis",
+  "chapter": "2 \u00b7 Archetypes",
+  "title": "PCA",
+  "notebook": "notebooks/exploratory-data-analysis/principal-component-analysis.ipynb",
+  "scope": "fixed",
+  "season": null,
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "images": [
+        {
+          "src": "/build/_static/principal-component-analysis/img/01.png",
+          "caption": "PCA scree plot (MP >= 500)",
+          "cell": 5
+        },
+        {
+          "src": "/build/_static/principal-component-analysis/img/02.png",
+          "caption": "PCA loadings",
+          "cell": 6
+        },
+        {
+          "src": "/build/_static/principal-component-analysis/img/03.png",
+          "caption": "",
+          "cell": 6
+        },
+        {
+          "src": "/build/_static/principal-component-analysis/img/04.png",
+          "caption": "Which features drive player variation?",
+          "cell": 7
+        },
+        {
+          "src": "/build/_static/principal-component-analysis/img/05.png",
+          "caption": "Players projected onto PC1\u2013PC4",
+          "cell": 8
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-11-30 16:44:22",
+  "seconds": 3.1,
+  "deps_mtime": 1795138765.8839219
+}

@@ -18,8 +18,8 @@ python backend/build.py --all-seasons             # optional: pre-build the note
 ```
 
 The server fits the archetype model at startup (about 2 seconds). It then prints how closely the labels match the
-notebook's saved `player_archetypes.csv`. That is currently low (~19%): the site uses K = 8 and the notebook still uses
-K = 7. Set `K = 8` in the notebook and re-run it to bring them back in line.
+notebook's saved `player_archetypes.csv` (currently 100%: both use K = 8). If it drops, the notebook and `model.py`
+have drifted apart: re-run the notebook or bring the constants at the top of `model.py` back in line.
 
 ## The three sections
 
@@ -75,7 +75,7 @@ JSON responses are gzip-compressed.
 
 ## How the archetype model works (`model.py`)
 
-It uses the same steps and parameters as `kmeans_across_seasons.ipynb` except K (8 here, 7 in the notebook):
+It uses the same steps and parameters as `kmeans_across_seasons.ipynb`:
 37 style features → play-by-play totals per 36 → standardize **within each season** (era adjustment) → PCA (80% variance,
 7 components) → K-Means (k = 8, `random_state=42`, `n_init=20`). If you change the notebook's features, `K` or
 `START_SEASON`, change the constants at the top of `model.py` to match.

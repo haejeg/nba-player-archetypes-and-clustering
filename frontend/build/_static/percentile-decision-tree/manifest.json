@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "id": "percentile-decision-tree",
+  "chapter": "2 \u00b7 Archetypes",
+  "title": "Decision Tree",
+  "notebook": "notebooks/archetypes/percentile-decision-tree.ipynb",
+  "scope": "fixed",
+  "season": null,
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "images": [
+        {
+          "src": "/build/_static/percentile-decision-tree/img/01.png",
+          "caption": "Decision Tree Confusion Matrix",
+          "cell": 5
+        },
+        {
+          "src": "/build/_static/percentile-decision-tree/img/02.png",
+          "caption": "Percentile Decision Tree",
+          "cell": 6
+        },
+        {
+          "src": "/build/_static/percentile-decision-tree/img/03.png",
+          "caption": "Which percentiles drive the DT archetypes",
+          "cell": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-11-30 16:44:28",
+  "seconds": 2.6,
+  "deps_mtime": 1795138765.8839219
+}

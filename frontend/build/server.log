@@ -1,0 +1,11 @@
+127.0.0.1 - - [30/Nov/2026 16:43:35] "GET /api/nav HTTP/1.1" 200 -
+Serving on http://localhost:8765  (Ctrl+C to stop)
+  running notebooks/team-builds/archetype_mix.ipynb [13-14/CHO] ...
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+    1 charts, 0 errors, 1.2s
+127.0.0.1 - - [30/Nov/2026 16:43:36] "GET /api/analysis?id=archetype_mix&season=13-14&team=CHO HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:36] "GET /api/analysis?id=kmeans&season=18-19 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:46] "GET /api/nav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:46] "GET /api/analysis?id=archetype_mix&season=13-14&team=CHO HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:47] "GET /api/nav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 16:43:47] "GET /api/analysis?id=kmeans HTTP/1.1" 200 -

@@ -1,0 +1,11 @@
+rank,Player,Season,Team,Pos,votes,mean_rank,why_unusual
+1,DeAndre Jordan,15-16,LAC,C,5,1.2,dunk_pct_fga (+11.5); FTr (+9.6); BLK (+4.6); fga_0_3 (+4.5)
+2,J.J. Barea,16-17,DAL,PG,5,2.2,off_fouls_drawn_per36 (+9.9); AST (+4.6); BadPass_per36 (+3.0); TOV (+1.9)
+3,Ersan İlyasova,18-19,MIL,PF,5,2.2,off_fouls_drawn_per36 (+9.2); PF (+2.0); ORB (+2.0); LostBall_per36 (-1.1)
+4,Jericho Sims,22-23,NYK,C,5,2.2,dunk_pct_fga (+13.7); fga_0_3 (+5.1); TS% (+4.1); ORB (+3.7)
+5,Joel Embiid,16-17,PHI,C,5,2.8,BLK (+6.7); LostBall_per36 (+6.7); TOV (+5.3); FTA (+5.1)
+6,Victor Wembanyama,23-24,SAS,C,5,2.8,BLK (+8.3); LostBall_per36 (+4.3); TOV (+3.9); DRB (+3.4)
+7,Elfrid Payton,24-25,2TM,PG,5,3.0,BadPass_per36 (+5.8); TS% (-5.2); AST (+4.5); fga_10_16 (+3.7)
+8,Mitchell Robinson,18-19,NYK,C,5,3.4,dunk_pct_fga (+10.3); BLK (+8.4); fga_0_3 (+4.9); ORB (+4.7)
+9,Shaun Livingston,16-17,GSW,PG,5,3.6,fga_10_16 (+8.9); dunk_pct_fga (+1.7); 3PA (-1.5); fga_3P (-1.5)
+10,Giannis Antetokounmpo,22-23,MIL,PF,5,3.6,shoot_fouls_drawn_per36 (+7.1); FTA (+6.5); And1_per36 (+6.3); DRB (+4.1)

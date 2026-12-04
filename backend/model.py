@@ -34,7 +34,7 @@ DATA = REPO / "data/processed/multi-season"
 # ---------- must match the notebook ------------------------------------------
 
 START_SEASON = "13-14"
-K = 8  # the notebook still uses K = 7: change it there too for its saved labels to match
+K = 8  # same as the notebook's K; change both together so its saved labels keep matching
 ROTATION = 0.08  # rotation player = 8%+ of team minutes
 SEED = 42
 

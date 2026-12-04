@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "id": "initial_shooting_data_analysis",
+  "chapter": "2 \u00b7 Archetypes",
+  "title": "Shooting Profiles",
+  "notebook": "notebooks/exploratory-data-analysis/initial_shooting_data_analysis.ipynb",
+  "scope": "fixed",
+  "season": null,
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "images": [
+        {
+          "src": "/build/_static/initial_shooting_data_analysis/img/01.png",
+          "caption": "Inertias over iterations",
+          "cell": 4
+        },
+        {
+          "src": "/build/_static/initial_shooting_data_analysis/img/02.png",
+          "caption": "",
+          "cell": 5
+        },
+        {
+          "src": "/build/_static/initial_shooting_data_analysis/img/03.png",
+          "caption": "Cluster shot profiles",
+          "cell": 6
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-12-01 12:25:11",
+  "seconds": 9.9,
+  "deps_mtime": 1796152694.0908668
+}

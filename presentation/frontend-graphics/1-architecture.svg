@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="1600" height="900" fill="#f6f6f4"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b1b1f"/></marker></defs>
+<rect x="40" y="160" width="320" height="470" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<rect x="40" y="160" width="320" height="12" rx="6" fill="#66666e"/>
+<text x="70" y="230" font-size="32" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="70" dy="0">Notebooks + data</tspan></text>
+<text x="70" y="285" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="70" dy="0">data/ CSVs</tspan></text>
+<text x="70" y="319" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="70" dy="0">2013–14 → 2025–26</tspan></text>
+<text x="70" y="367" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="70" dy="0">kmeans_across_seasons</tspan></text>
+<text x="70" y="401" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="70" dy="0">.ipynb</tspan></text>
+<text x="70" y="449" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="70" dy="0">anomaly-detection</tspan></text>
+<text x="70" y="483" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="70" dy="0">pipeline</tspan></text>
+<line x1="370" y1="395.0" x2="430" y2="395.0" stroke="#1b1b1f" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="440" y="160" width="320" height="470" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<rect x="440" y="160" width="320" height="12" rx="6" fill="#257de0"/>
+<text x="470" y="230" font-size="32" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="470" dy="0">Python backend</tspan></text>
+<text x="470" y="285" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="470" dy="0">model.py re-fits</tspan></text>
+<text x="470" y="319" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="470" dy="0">K-Means at startup</tspan></text>
+<text x="470" y="353" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="470" dy="0">(k = 7, seed 42) → same</tspan></text>
+<text x="470" y="387" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="470" dy="0">clusters as the notebook</tspan></text>
+<text x="470" y="435" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="470" dy="0">build.py runs each</tspan></text>
+<text x="470" y="469" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="470" dy="0">notebook, saves charts</tspan></text>
+<line x1="770" y1="395.0" x2="830" y2="395.0" stroke="#1b1b1f" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="840" y="160" width="320" height="470" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<rect x="840" y="160" width="320" height="12" rx="6" fill="#008a17"/>
+<text x="870" y="230" font-size="32" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="870" dy="0">JSON API</tspan></text>
+<text x="870" y="285" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="870" dy="0">/api/players</tspan></text>
+<text x="870" y="319" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="870" dy="0">/api/player</tspan></text>
+<text x="870" y="353" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="870" dy="0">/api/teams</tspan></text>
+<text x="870" y="387" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="870" dy="0">/api/team</tspan></text>
+<text x="870" y="421" font-size="22" fill="#1b1b1f" font-weight="400" text-anchor="start"><tspan x="870" dy="0">/api/analysis</tspan></text>
+<line x1="1170" y1="395.0" x2="1230" y2="395.0" stroke="#1b1b1f" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1240" y="160" width="320" height="470" rx="18" fill="#ffffff" stroke="#e3e3df" stroke-width="2"/>
+<rect x="1240" y="160" width="320" height="12" rx="6" fill="#c8102e"/>
+<text x="1270" y="230" font-size="32" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="1270" dy="0">Browser: 3 tabs</tspan></text>
+<text x="1270" y="285" font-size="26" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="1270" dy="0">Players</tspan></text>
+<text x="1270" y="319" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="1270" dy="0">player-seasons + archetype</tspan></text>
+<text x="1270" y="367" font-size="26" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="1270" dy="0">Teams</tspan></text>
+<text x="1270" y="401" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="1270" dy="0">closest past team-seasons</tspan></text>
+<text x="1270" y="449" font-size="26" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="1270" dy="0">Presentation</tspan></text>
+<text x="1270" y="483" font-size="22" fill="#66666e" font-weight="400" text-anchor="start"><tspan x="1270" dy="0">notebook charts, in order</tspan></text>
+<rect x="40" y="700" width="1520" height="130" rx="18" fill="#1b1b1f" stroke="#1b1b1f" stroke-width="2"/>
+<text x="80" y="755" font-size="30" fill="#fff" font-weight="700" text-anchor="start"><tspan x="80" dy="0">Run it:  python backend/server.py   →   http://localhost:8000</tspan></text>
+<text x="80" y="800" font-size="24" fill="#c9c9d1" font-weight="400" text-anchor="start"><tspan x="80" dy="0">The site rebuilds the notebook’s clusters itself, and its labels match the notebook’s player_archetypes.csv (100%).</tspan></text>
+<text x="40" y="100" font-size="40" fill="#1b1b1f" font-weight="700" text-anchor="start"><tspan x="40" dy="0">How the site is wired</tspan></text>
+</svg>

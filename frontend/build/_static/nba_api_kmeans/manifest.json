@@ -1,0 +1,58 @@
+{
+  "version": 4,
+  "id": "nba_api_kmeans",
+  "chapter": "5 \u00b7 Extras",
+  "title": "Play-Type (API)",
+  "notebook": "notebooks/archetypes/nba_api_kmeans.ipynb",
+  "scope": "fixed",
+  "season": null,
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "items": [
+        {
+          "type": "img",
+          "src": "/build/_static/nba_api_kmeans/img/01.png",
+          "caption": "Elbow (inertia)",
+          "cell": 3
+        },
+        {
+          "type": "img",
+          "src": "/build/_static/nba_api_kmeans/img/02.png",
+          "caption": "Defensive cluster profiles",
+          "cell": 4
+        },
+        {
+          "type": "img",
+          "src": "/build/_static/nba_api_kmeans/img/03.png",
+          "caption": "",
+          "cell": 5
+        },
+        {
+          "type": "img",
+          "src": "/build/_static/nba_api_kmeans/img/04.png",
+          "caption": "Elbow (inertia)",
+          "cell": 7
+        },
+        {
+          "type": "img",
+          "src": "/build/_static/nba_api_kmeans/img/05.png",
+          "caption": "Offensive cluster profiles",
+          "cell": 8
+        },
+        {
+          "type": "img",
+          "src": "/build/_static/nba_api_kmeans/img/06.png",
+          "caption": "",
+          "cell": 8
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-12-01 13:39:11",
+  "seconds": 3.7,
+  "deps_mtime": 1796156050.3201318
+}

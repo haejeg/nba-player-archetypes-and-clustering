@@ -1,0 +1,28 @@
+{
+  "version": 4,
+  "id": "win_share_r2_analysis",
+  "chapter": "1 \u00b7 The Data",
+  "title": "Win Share R\u00b2",
+  "notebook": "notebooks/exploratory-data-analysis/win_share_r2_analysis.ipynb",
+  "scope": "fixed",
+  "season": null,
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "items": [
+        {
+          "type": "img",
+          "src": "/build/_static/win_share_r2_analysis/img/01.png",
+          "caption": "Which per-game categories best explain Win Share? (MP >= 500)",
+          "cell": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-12-01 12:19:50",
+  "seconds": 2.2,
+  "deps_mtime": 1796152694.0908668
+}

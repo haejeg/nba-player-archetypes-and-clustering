@@ -1,0 +1,52 @@
+{
+  "version": 4,
+  "id": "principal-component-analysis",
+  "chapter": "2 \u00b7 Archetypes",
+  "title": "PCA",
+  "notebook": "notebooks/exploratory-data-analysis/principal-component-analysis.ipynb",
+  "scope": "season",
+  "season": "20-21",
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": null,
+      "items": [
+        {
+          "type": "img",
+          "src": "/build/20-21/_league/principal-component-analysis/img/01.png",
+          "caption": "PCA scree plot (\u2026MP >= 500)",
+          "cell": 7
+        },
+        {
+          "type": "img",
+          "src": "/build/20-21/_league/principal-component-analysis/img/02.png",
+          "caption": "PCA loadings",
+          "cell": 8
+        },
+        {
+          "type": "img",
+          "src": "/build/20-21/_league/principal-component-analysis/img/03.png",
+          "caption": "",
+          "cell": 8
+        },
+        {
+          "type": "img",
+          "src": "/build/20-21/_league/principal-component-analysis/img/04.png",
+          "caption": "Which features drive player variation?",
+          "cell": 9
+        },
+        {
+          "type": "img",
+          "src": "/build/20-21/_league/principal-component-analysis/img/05.png",
+          "caption": "Players projected onto PC1\u2013PC4",
+          "cell": 10
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-12-01 13:32:39",
+  "seconds": 3.1,
+  "deps_mtime": 1796156120.33042
+}

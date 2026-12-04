@@ -1,0 +1,111 @@
+{
+  "version": 4,
+  "id": "anomalies",
+  "chapter": "4 \u00b7 Anomalies",
+  "title": "Anomaly Detection",
+  "notebook": "frontend/analyses/anomalies.py",
+  "scope": "season",
+  "season": "25-26",
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": "Definition",
+      "items": [
+        {
+          "type": "text",
+          "text": "An anomaly is a player whose STYLE of play is statistically unusual compared with the other\nplayers in the same season. It is not a data error and it is not \"best player\".\n\n  1. 28 style features per player-season (per-100 rates, shot-location shares, usage, FT and\n     3-point rates, per-36 turnover and foul types). No totals, no WS/BPM/PER. 500+ MP only.\n  2. Standardize and run PCA separately for each season, so players are compared with their own league.\n  3. Five methods score every player: Isolation Forest, Local Outlier Factor, robust Mahalanobis\n     distance, PCA reconstruction error, GMM likelihood.\n  4. A method flags a player in its top 5%. Consensus anomaly = flagged by at least 3 of 5.\n  5. \"Why\" = the player's biggest gaps from the league median (robust z-scores).",
+          "cell": 8
+        }
+      ]
+    },
+    {
+      "heading": "This season: most unusual players",
+      "items": [
+        {
+          "type": "text",
+          "text": "2025-26: 16 consensus anomalies among 379 players (500+ MP)\nrank = average rank across the five methods; 1 = most unusual player of the season\n\n                   Player Team Pos  votes  mean_rank  consensus                                                                         why_unusual\n1       Victor Wembanyama  SAS   C      5        4.6       True                                      BLK (+7.4); DRB (+4.3); PTS (+3.3); FTA (+3.2)\n2          T.J. McConnell  IND  PG      5        7.6       True        off_fouls_drawn_per36 (+5.0); fga_10_16 (+4.5); AST (+4.1); fga_16_3P (+4.1)\n3   Giannis Antetokounmpo  MIL  PF      5        8.4       True  shoot_fouls_drawn_per36 (+5.9); FTA (+5.4); And1_per36 (+5.3); dunk_pct_fga (+4.3)\n4           DeMar DeRozan  SAC  PF      4        9.8       True      fga_16_3P (+8.4); fga_10_16 (+4.2); shoot_fouls_drawn_per36 (+2.1); FTA (+2.0)\n5            Jericho Sims  MIL   C      4       10.0       True                        dunk_pct_fga (+11.3); fga_0_3 (+5.1); TS% (+4.0); ORB (+3.7)\n6           Dwight Powell  DAL   C      4       16.0       True                             FTr (+7.1); fga_0_3 (+4.0); ORB (+3.2); avg_dist (-2.8)\n7         Elijah Harkless  UTA  SG      3       17.4       True                    off_fouls_drawn_per36 (+8.7); TS% (-2.1); STL (+1.9); FTr (+1.3)\n8       Mitchell Robinson  NYK   C      3       20.4       True                        dunk_pct_fga (+10.0); ORB (+8.6); fga_0_3 (+6.0); BLK (+3.9)\n9             Luka Don\u010di\u0107  LAL  PG      4       21.0       True        BadPass_per36 (+4.4); FTA (+4.1); PTS (+4.1); shoot_fouls_drawn_per36 (+3.9)\n10            Jamal Shead  TOR  PG      2       22.0      False          off_fouls_drawn_per36 (+8.4); AST (+3.0); BadPass_per36 (+2.0); TS% (-1.7)\n11         Jonathan Isaac  ORL  PF      2       23.0      False                             dunk_pct_fga (+4.4); BLK (+3.7); FTr (+2.4); ORB (+2.2)\n12          Kyle Anderson  3TM  SF      1       28.4      False                             fga_3_10 (+4.7); fga_3P (-2.2); 3PAr (-2.2); 3PA (-2.1)\n13           Jusuf Nurki\u0107  UTA   C      0       31.8      False                       fga_3_10 (+3.6); DRB (+3.5); ORB (+2.8); BadPass_per36 (+2.4)\n14            LaMelo Ball  CHO  PG      0       35.2      False                            AST (+3.4); 3PA (+3.2); FGA (+2.9); BadPass_per36 (+2.9)\n15           Nikola Joki\u0107  DEN   C      4       35.8       True                            AST (+4.4); BadPass_per36 (+3.8); DRB (+3.6); TOV (+3.0)",
+          "cell": 10
+        }
+      ]
+    },
+    {
+      "heading": "This season: cluster plot",
+      "items": [
+        {
+          "type": "img",
+          "src": "/build/25-26/_league/anomalies/img/01.png",
+          "caption": "",
+          "cell": 12
+        }
+      ]
+    },
+    {
+      "heading": "This season: how the methods ranked the top 3",
+      "items": [
+        {
+          "type": "text",
+          "text": "Victor Wembanyama  25-26  SAS C   votes=5/5   consensus=True\n  rank among 379 players: isolation_forest=1, lof=3, mahalanobis=9, recon_error=9, gmm_nll=1\n  why: BLK (+7.4); DRB (+4.3); PTS (+3.3); FTA (+3.2) \n\nT.J. McConnell  25-26  IND PG   votes=5/5   consensus=True\n  rank among 379 players: isolation_forest=3, lof=2, mahalanobis=14, recon_error=12, gmm_nll=7\n  why: off_fouls_drawn_per36 (+5.0); fga_10_16 (+4.5); AST (+4.1); fga_16_3P (+4.1) \n\nGiannis Antetokounmpo  25-26  MIL PF   votes=5/5   consensus=True\n  rank among 379 players: isolation_forest=11, lof=1, mahalanobis=11, recon_error=11, gmm_nll=8\n  why: shoot_fouls_drawn_per36 (+5.9); FTA (+5.4); And1_per36 (+5.3); dunk_pct_fga (+4.3) ",
+          "cell": 14
+        }
+      ]
+    },
+    {
+      "heading": "All seasons: anomalies per season",
+      "items": [
+        {
+          "type": "text",
+          "text": "        players  consensus anomalies  % of players  method agreement\nSeason                                                              \n13-14       337                   13           3.9              0.73\n14-15       366                   13           3.6              0.75\n15-16       350                   17           4.9              0.72\n16-17       355                   15           4.2              0.72\n17-18       353                   13           3.7              0.72\n18-19       361                   17           4.7              0.73\n19-20       339                   14           4.1              0.71\n20-21       362                   16           4.4              0.73\n21-22       375                   19           5.1              0.71\n22-23       367                   13           3.5              0.68\n23-24       360                   15           4.2              0.70\n24-25       375                   18           4.8              0.72\n25-26       379                   16           4.2              0.72",
+          "cell": 16
+        },
+        {
+          "type": "img",
+          "src": "/build/25-26/_league/anomalies/img/02.png",
+          "caption": "",
+          "cell": 16
+        }
+      ]
+    },
+    {
+      "heading": "All seasons: top 10 most extreme (one season per player)",
+      "items": [
+        {
+          "type": "text",
+          "text": "                   Player Season Team Pos  votes  mean_rank                                                                 why_unusual\n1          DeAndre Jordan  15-16  LAC   C      5        1.2                dunk_pct_fga (+11.5); FTr (+9.6); BLK (+4.6); fga_0_3 (+4.5)\n2              J.J. Barea  16-17  DAL  PG      5        2.2  off_fouls_drawn_per36 (+9.9); AST (+4.6); BadPass_per36 (+3.0); TOV (+1.9)\n3          Ersan \u0130lyasova  18-19  MIL  PF      5        2.2  off_fouls_drawn_per36 (+9.2); PF (+2.0); ORB (+2.0); LostBall_per36 (-1.1)\n4            Jericho Sims  22-23  NYK   C      5        2.2                dunk_pct_fga (+13.7); fga_0_3 (+5.1); TS% (+4.1); ORB (+3.7)\n5             Joel Embiid  16-17  PHI   C      5        2.8                   BLK (+6.7); LostBall_per36 (+6.7); TOV (+5.3); FTA (+5.1)\n6       Victor Wembanyama  23-24  SAS   C      5        2.8                   BLK (+8.3); LostBall_per36 (+4.3); TOV (+3.9); DRB (+3.4)\n7           Elfrid Payton  24-25  2TM  PG      5        3.0              BadPass_per36 (+5.8); TS% (-5.2); AST (+4.5); fga_10_16 (+3.7)\n8       Mitchell Robinson  18-19  NYK   C      5        3.4                dunk_pct_fga (+10.3); BLK (+8.4); fga_0_3 (+4.9); ORB (+4.7)\n9        Shaun Livingston  16-17  GSW  PG      5        3.6            fga_10_16 (+8.9); dunk_pct_fga (+1.7); 3PA (-1.5); fga_3P (-1.5)\n10  Giannis Antetokounmpo  22-23  MIL  PF      5        3.6   shoot_fouls_drawn_per36 (+7.1); FTA (+6.5); And1_per36 (+6.3); DRB (+4.1)",
+          "cell": 18
+        }
+      ]
+    },
+    {
+      "heading": "All seasons: unusual in many seasons",
+      "items": [
+        {
+          "type": "text",
+          "text": "               Player  seasons_flagged  seasons_in_data                                                       seasons\n          Joel Embiid                9               10 16-17, 17-18, 18-19, 19-20, 20-21, 21-22, 22-23, 23-24, 24-25\n       DeAndre Jordan                8               11        13-14, 14-15, 15-16, 16-17, 17-18, 18-19, 19-20, 20-21\nGiannis Antetokounmpo                8               13        18-19, 19-20, 20-21, 21-22, 22-23, 23-24, 24-25, 25-26\n     DeMarcus Cousins                7                8               13-14, 14-15, 15-16, 16-17, 17-18, 18-19, 21-22\n    Mitchell Robinson                7                7               18-19, 19-20, 20-21, 21-22, 22-23, 23-24, 25-26\n      Zion Williamson                6                6                      19-20, 20-21, 22-23, 23-24, 24-25, 25-26\n           Chris Paul                5               12                             13-14, 18-19, 20-21, 21-22, 22-23\n        DeMar DeRozan                5               13                             21-22, 22-23, 23-24, 24-25, 25-26\n         James Harden                5               13                             16-17, 17-18, 18-19, 19-20, 21-22\n         Jericho Sims                5                5                             21-22, 22-23, 23-24, 24-25, 25-26\n         Jimmy Butler                5               13                             17-18, 19-20, 20-21, 22-23, 24-25\n     Shaun Livingston                5                6                             13-14, 14-15, 15-16, 16-17, 18-19\n       T.J. McConnell                5               11                             16-17, 20-21, 23-24, 24-25, 25-26\n          Luka Don\u010di\u0107                4                8                                    19-20, 21-22, 22-23, 25-26\n         Andrew Bogut                3                4                                           13-14, 15-16, 16-17\n        Dwight Powell                3               11                                           23-24, 24-25, 25-26\n     Garrison Mathews                3                5                                           20-21, 21-22, 23-24\n            Ish Smith                3               10                                           20-21, 21-22, 23-24\n         Nikola Joki\u0107                3               11                                           21-22, 22-23, 25-26\n          Rudy Gobert                3               12                                           16-17, 18-19, 21-22\n    Russell Westbrook                3               13                                           14-15, 16-17, 18-19\n       Tyson Chandler                3                6                                           14-15, 17-18, 18-19\n    Victor Wembanyama                3                3                                           23-24, 24-25, 25-26",
+          "cell": 20
+        },
+        {
+          "type": "img",
+          "src": "/build/25-26/_league/anomalies/img/03.png",
+          "caption": "",
+          "cell": 20
+        }
+      ]
+    },
+    {
+      "heading": "All seasons: what makes players unusual",
+      "items": [
+        {
+          "type": "img",
+          "src": "/build/25-26/_league/anomalies/img/04.png",
+          "caption": "",
+          "cell": 22
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-12-01 12:47:55",
+  "seconds": 5.7,
+  "deps_mtime": 1796154470.1119587
+}

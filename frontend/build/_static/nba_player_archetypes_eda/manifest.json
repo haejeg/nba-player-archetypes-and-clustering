@@ -1,0 +1,87 @@
+{
+  "version": 3,
+  "id": "nba_player_archetypes_eda",
+  "chapter": "1 \u00b7 The Data",
+  "title": "Exploratory Data Analysis",
+  "notebook": "notebooks/exploratory-data-analysis/nba_player_archetypes_eda.ipynb",
+  "scope": "fixed",
+  "season": null,
+  "team": null,
+  "team_name": null,
+  "groups": [
+    {
+      "heading": "3. Data Quality and Missing Values",
+      "images": [
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/01.png",
+          "caption": "Top 15 Features with Missing Values",
+          "cell": 8
+        }
+      ]
+    },
+    {
+      "heading": "4. Descriptive Statistics and Player Distributions",
+      "images": [
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/02.png",
+          "caption": "",
+          "cell": 14
+        },
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/03.png",
+          "caption": "",
+          "cell": 14
+        },
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/04.png",
+          "caption": "",
+          "cell": 14
+        },
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/05.png",
+          "caption": "",
+          "cell": 14
+        },
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/06.png",
+          "caption": "",
+          "cell": 14
+        }
+      ]
+    },
+    {
+      "heading": "5. Correlation Analysis",
+      "images": [
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/07.png",
+          "caption": "Correlation Between Key NBA Statistics",
+          "cell": 17
+        }
+      ]
+    },
+    {
+      "heading": "6. Comparing Player Statistics and Playing Styles",
+      "images": [
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/08.png",
+          "caption": "",
+          "cell": 20
+        },
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/09.png",
+          "caption": "",
+          "cell": 20
+        },
+        {
+          "src": "/build/_static/nba_player_archetypes_eda/img/10.png",
+          "caption": "",
+          "cell": 20
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "built_at": "2026-12-01 12:25:47",
+  "seconds": 4.7,
+  "deps_mtime": 1796152694.0908668
+}
