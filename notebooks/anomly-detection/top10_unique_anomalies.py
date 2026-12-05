@@ -10,8 +10,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import anomaly_pipeline as ap
 
-# in our repo: '../../data/processed/multi-season/player_seasons_500mp.csv'
-DATA_PATH = '/mnt/user-data/uploads/player_seasons_500mp.csv'
+DATA_PATH = '../../data/processed/multi-season/player_seasons_500mp.csv'  # run from this folder
 
 df, res = ap.run_all(DATA_PATH)
 

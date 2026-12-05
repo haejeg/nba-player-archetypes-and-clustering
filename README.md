@@ -109,6 +109,6 @@ pip install -r backend/requirements.txt
 python backend/server.py                              # then open http://localhost:8000
 ```
 
-- The server fits the archetype model at startup, which takes about 20 seconds on the first launch.
+- The server fits the archetype model at startup, which takes up to a minute on the first launch.
 
 See `backend/README.md` for how each page and the API work.
